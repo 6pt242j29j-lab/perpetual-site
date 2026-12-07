@@ -390,6 +390,94 @@ body.reels-mode .radio {
 .gf-bar i { display: block; height: 100%; width: 0; background: #c8e06a; }
 .gf-vol { text-align: right; color: #666; }
 .gf-status { font: 500 10px/1.4 var(--mono); color: #c8e06a; min-height: 14px; letter-spacing: .04em; }
+
+/* ---------- DESKTOP FILE ICON (inspirations) ---------- */
+.w7-file {
+  position: absolute;
+  width: 72px; height: 88px;
+  background: #fff; border: 1px solid #7e9ab8; border-radius: 3px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding-top: 16px; font: 600 10px/1.2 "Segoe UI", Tahoma, var(--sans);
+  color: #111; cursor: pointer; user-select: none; opacity: 0; pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.3s ease;
+}
+.w7-file.visible { opacity: 1; pointer-events: auto; }
+.w7-file:hover { transform: translateY(-2px); border-color: #5d82aa; }
+.w7-file-icon {
+  width: 34px; height: 40px; background: #e8f1fa; border: 1px solid #7e9ab8;
+  border-radius: 3px; border-bottom: none; border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0; display: grid; place-items: center;
+  position: relative;
+}
+.w7-file-icon::after {
+  content: ""; position: absolute; bottom: -1px; left: 0; right: 0; height: 12px;
+  background: linear-gradient(135deg, transparent 34%, #fff 34%, #fff 66%, transparent 66%);
+  border-left: 1px solid #7e9ab8; border-right: 1px solid #7e9ab8;
+}
+.w7-file-doc {
+  font: 800 11px "Segoe UI", Tahoma, sans-serif; color: #123;
+}
+
+/* ---------- INSPIRATIONS WINDOW ---------- */
+.w7-inspire {
+  position: fixed; inset: 0; z-index: 70; display: none; flex-direction: column;
+  font-family: "Segoe UI", Tahoma, var(--sans); color: #111;
+  background: radial-gradient(120% 90% at 30% 20%, #6ec6e8 0%, #1d6fa5 38%, #0b2f55 100%);
+}
+.w7-inspire.on { display: flex; animation: w7in .6s cubic-bezier(.2,.9,.3,1) both; }
+.w7-inspire-win {
+  position: relative; min-width: 0; width: min(100%, 980px); height: min(100%, 700px);
+  display: flex; flex-direction: column; border-radius: 9px 9px 4px 4px;
+  background: rgba(150,200,235,.55); border: 1px solid rgba(255,255,255,.7);
+  padding: 0 7px 7px;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.55), 0 24px 70px rgba(0,0,0,.6), inset 0 0 14px rgba(255,255,255,.5);
+  backdrop-filter: blur(6px);
+}
+.w7-inspire-win.closing { animation: w7out .55s ease-in forwards; }
+.w7-inspire-title {
+  display: flex; justify-content: space-between; align-items: center; height: 30px;
+  padding-left: 4px; color: #000; font-size: 12px; text-shadow: 0 0 8px #fff, 0 0 3px #fff;
+}
+.w7-inspire-title span.t { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.w7-inspire-btns {
+  display: flex; border: 1px solid rgba(0,0,0,.5); border-top: 0;
+  border-radius: 0 0 5px 5px; overflow: hidden; box-shadow: inset 0 0 4px rgba(255,255,255,.6); flex: none;
+}
+.w7-inspire-btns span {
+  width: 28px; height: 18px; display: grid; place-items: center; font-size: 11px;
+  background: linear-gradient(#e8f1fa, #b4cde6 50%, #9bb9d9 52%, #c8def2); color: #123;
+}
+.w7-inspire-btns span.x {
+  width: 44px; background: linear-gradient(#e9a495, #c9422b 50%, #b02a14 52%, #d9775f);
+  color: #fff; text-shadow: 0 0 2px #000; cursor: pointer;
+}
+.w7-inspire-body {
+  flex: 1; min-height: 0; overflow-y: auto; padding: 16px 18px 20px;
+  background: #fff; color: #111; font-size: 13px; line-height: 1.6;
+}
+.w7-inspire-body h1 {
+  font: 800 28px/1.2 "Segoe UI", Tahoma, sans-serif; color: #111; margin: 0 0 6px;
+  letter-spacing: .02em;
+}
+.w7-inspire-body h2 {
+  font: 600 16px/1.3 "Segoe UI", Tahoma, sans-serif; color: #123; margin: 22px 0 8px;
+  border-bottom: 2px solid #c8e06a; padding-bottom: 4px;
+}
+.w7-inspire-body p { margin: 0 0 10px; color: #222; }
+.w7-inspire-body ul { margin: 6px 0 14px; padding-left: 20px; color: #222; }
+.w7-inspire-body ul li { margin: 4px 0; }
+.w7-inspire-body .chapter {
+  margin: 16px 0; padding: 12px 14px; background: #f5f9fd; border: 1px solid #d9e6f4;
+  border-radius: 4px;
+}
+.w7-inspire-body .chapter h3 {
+  font: 600 13px/1 "Segoe UI", Tahoma, sans-serif; color: #123; margin: 0 0 6px;
+  text-transform: uppercase; letter-spacing: .1em;
+}
+.w7-inspire-body .chapter p { margin: 0 0 6px; font-size: 12px; }
+.w7-inspire-body .chapter ul { margin: 0; padding-left: 18px; font-size: 12px; }
+.w7-inspire-body .chapter ul li { margin: 3px 0; color: #444; }
+
 .w7-task { flex: none; height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 8px; background: linear-gradient(rgba(190,225,250,.55), rgba(70,120,170,.65) 55%, rgba(30,70,120,.8)); border-top: 1px solid rgba(255,255,255,.6); backdrop-filter: blur(8px); }
 .w7-orb { width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0, #8fd4ff 25%, #1f6fbf 62%, #0b3566); border: 1px solid rgba(255,255,255,.7); box-shadow: 0 0 8px rgba(120,200,255,.8); flex: none; }
 .w7-tb { height: 28px; min-width: 120px; padding: 0 10px; display: flex; align-items: center; color: #fff; font-size: 11px; border: 1px solid rgba(255,255,255,.5); border-radius: 3px; background: rgba(255,255,255,.2); text-shadow: 0 0 3px #000; overflow: hidden; white-space: nowrap; }
@@ -627,6 +715,25 @@ body.reels-mode .radio {
         <div class="gf-vol">Volume 100% (locked)</div>
       </div>
       <div class="w7-cont" id="w7-cont"><div id="w7-cont-t">CONTINUING…</div></div>
+      <!-- Inspirations file icon on the desktop (appears after the player closes) -->
+      <div class="w7-file" id="w7-inspire-file" style="left: 130px; top: 120px;">
+        <div class="w7-file-icon">▣</div>
+        <div class="w7-file-doc">INSPIRATIONS</div>
+        <div style="font: 8px/1 'Segoe UI', Tahoma, sans-serif; color: #777; letter-spacing: .05em;">.TXT</div>
+      </div>
+
+      <!-- Inspirations window (hidden by default) -->
+      <div class="w7-inspire" id="w7-inspire">
+        <div class="w7-inspire-win" id="w7-inspire-win">
+          <div class="w7-inspire-title">
+            <span class="t">INSPIRATIONS.TXT — Generic Enterprises Archive</span>
+            <div class="w7-inspire-btns">
+              <span class="x">×</span>
+            </div>
+          </div>
+          <div class="w7-inspire-body" id="w7-inspire-body"></div>
+        </div>
+      </div>
     </div>
   </div>
   <div class="w7-task"><span class="w7-orb"></span><span class="w7-tb">GenericFM — Browser 8</span><span class="w7-tb">case_file.exe</span><span class="w7-clock" id="w7-clock">12:00<br>07-12-2026</span></div>
@@ -1074,6 +1181,9 @@ body.reels-mode .radio {
     corruptibles.forEach(el => { el.textContent = el.dataset.orig; });
     codeMirror.textContent = codeMirror.dataset.orig;
     applyFileTag();
+    document.getElementById('w7-inspire-file').classList.remove('visible');
+    document.getElementById('w7-inspire').classList.remove('on', 'closing');
+    document.getElementById('w7-inspire-body').innerHTML = '';
     window.scrollTo({ top: 0, behavior: 'auto' });
     lastScrollY = 0;
     currentChIdx = -1;
@@ -1213,6 +1323,95 @@ body.reels-mode .radio {
       botResetTimer = setTimeout(resetWholeStew, 2800);
     }
   }
+  // ---------- INSPIRATIONS FILE ----------
+  const inspFile = document.getElementById('w7-inspire-file');
+  const inspWin = document.getElementById('w7-inspire');
+  const inspBody = document.getElementById('w7-inspire-body');
+  const inspClose = inspWin.querySelector('.w7-inspire-btns span.x');
+
+  const INSPIRATIONS = {
+    intro: {
+      title: 'INSPIRATIONS.TXT',
+      subtitle: 'Generic Enterprises Archive — bwam Journey Album',
+      lines: [
+        'Every song has a "you" that is never defined.',
+        'Music, a person, or something else.',
+        'Be who you want to be, or create your own destiny.'
+      ]
+    },
+    chapters: [
+      { num: 1, name: 'Always there', song: '—', status: 'Song ready',
+        insp: ['Your dad humming in the kitchen, 2003.', 'The first chord that never left.', 'Amber on charcoal, always there.'] },
+      { num: 2, name: 'The name', song: 'Short interlude', status: 'Interlude',
+        insp: ['A name whispered between tracks.', 'Generic Enterprises filing cabinet.', 'The word bwam before it had meaning.'] },
+      { num: 3, name: 'Learning together', song: 'To write', status: 'To write',
+        insp: ['Two people learning the same instrument.', 'Passenger seat, moving to driver.', 'Shared tempo, shared key.'] },
+      { num: 4, name: 'Alone', song: '"Not gaze but face"', status: 'Song ready',
+        insp: ['Looking at someone instead of through them.', 'Silence that has weight.', 'The glass between you and the room.'] },
+      { num: 5, name: 'Playing together', song: '"The glass in which I see"', status: 'Song ready',
+        insp: ['Reflection as collaboration.', 'Instruments answering each other.', 'Together, alone, together.'] },
+      { num: 6, name: 'Detours', song: '"Take the scraps"', status: 'Song ready',
+        insp: ['Wrong turns that became the route.', 'Scraps stitched into something whole.', 'The detour is the destination.'] },
+      { num: 7, name: 'Making things alone', song: '"Your the melody"', status: 'Song ready',
+        insp: ['One voice in an empty room.', 'Your dad\'s melody, passed down.', 'Alone is not lonely.'] },
+      { num: 8, name: 'Be Here', song: 'The EP, maybe as an ad-style interlude', status: 'Released',
+        insp: ['Black and white only.', 'Amber title cards on charcoal.', 'An EP as advertisement for presence.'] },
+      { num: 9, name: 'Passing it on', song: '"Takes off his shoes"', status: 'Song ready',
+        insp: ['Shoes by the door, a gesture of welcome.', 'Teaching the next generation.', 'Your dad, from first chapter to last.'] },
+      { num: 10, name: 'In between', song: '"In liminal"', status: 'Song ready',
+        insp: ['The space between songs.', 'Liminal light at 4am.', 'Where the journey never ends.'] }
+    ],
+    extras: {
+      title: 'Extras',
+      items: [
+        'The overthinking song — loops that never resolve.',
+        '"Getaway from here" — possible live closer.',
+        'Source code as case file. Generic Enterprises, subject ' + pad3(loop) + '.'
+      ]
+    }
+  };
+
+  function buildInspirations() {
+    const INS = INSPIRATIONS;
+    let html = '<h1>' + INS.intro.title + '</h1>';
+    html += '<p style="font: 10px/1.4 var(--mono); color: #777; margin-bottom: 18px;">' + INS.intro.subtitle + '</p>';
+    html += '<div style="background: #f5f9fd; border: 1px dashed #c8e06a; padding: 12px 14px; border-radius: 4px; margin-bottom: 22px;">';
+    INS.intro.lines.forEach(function(l) { html += '<p style="margin: 0 0 6px; font-size: 12px; color: #222;">' + l + '</p>'; });
+    html += '</div>';
+
+    html += '<h2>The Journey — Ten Chapters</h2>';
+    INS.chapters.forEach(function(ch) {
+      html += '<div class="chapter">';
+      html += '<h3>Chapter ' + ch.num + ' — ' + ch.name + '</h3>';
+      html += '<p><b>Song:</b> ' + ch.song + ' &nbsp;|&nbsp; <b>Status:</b> ' + ch.status + '</p>';
+      html += '<ul>';
+      ch.insp.forEach(function(i) { html += '<li>' + i + '</li>'; });
+      html += '</ul>';
+      html += '</div>';
+    });
+
+    html += '<h2>' + INS.extras.title + '</h2>';
+    html += '<ul>';
+    INS.extras.items.forEach(function(i) { html += '<li>' + i + '</li>'; });
+    html += '</ul>';
+
+    html += '<p style="margin-top: 30px; font: 10px/1.4 var(--mono); color: #777; text-transform: uppercase; letter-spacing: .15em;">End of file. Close to return to the journey.</p>';
+    inspBody.innerHTML = html;
+  }
+
+  inspFile.addEventListener('click', function() {
+    buildInspirations();
+    inspWin.classList.add('on');
+  });
+
+  inspClose.addEventListener('click', function() {
+    inspWin.classList.remove('on');
+    inspWin.classList.add('closing');
+    setTimeout(function() {
+      inspWin.classList.remove('closing');
+      resetWholeStew();
+    }, 550);
+  });
 
   btnStewYes.addEventListener('click', () => {
     const hints = [
@@ -1301,6 +1500,27 @@ body.reels-mode .radio {
       }, 600);
     })(t0);
   }
+
+  if (auto) {
+    botResetTimer = setTimeout(function() {
+      buildInspirations();
+      inspWin.classList.add('on');
+      botResetTimer = setTimeout(function() {
+        inspWin.classList.remove('on');
+        inspWin.classList.add('closing');
+        setTimeout(function() {
+          inspWin.classList.remove('closing');
+          resetWholeStew();
+        }, 550);
+      }, 7000);
+    }, 1000);
+  } else {
+    botResetTimer = setTimeout(function() {
+      const inspFile = document.getElementById('w7-inspire-file');
+      if (inspFile) inspFile.classList.add('visible');
+    }, 1000);
+  }
+
   gfPlay.addEventListener('click', w7Start);
   gfPP.addEventListener('click', w7Start);
 

@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -484,19 +483,106 @@ body.reels-mode .radio {
 .w7-clock { margin-left: auto; color: #fff; font-size: 11px; text-align: right; line-height: 1.2; text-shadow: 0 0 3px #000; flex: none; }
 .w7-cont { position: absolute; inset: 0; z-index: 8; display: none; place-items: center; background: #000; color: #c8e06a; font: 500 13px/1.8 var(--mono); letter-spacing: .12em; text-align: center; padding: 24px; }
 .w7-cont.on { display: grid; animation: voidIn .6s both; }
+/* ---------- MOBILE FIXES ---------- */
 @media (max-width: 720px) {
-  .w7-desk { padding: 0; }
-  .w7-win { border-radius: 0; max-height: none; padding: 0 3px 3px; }
+  body { padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
+  .stage { height: 100svh; padding-block: 8px; }
+  .spacer { height: 400svh; }
+
+  .radio {
+    width: min(100vw, 430px);
+    height: min(100svh, 700px);
+    padding: 6px;
+    gap: 8px;
+    border-radius: 12px;
+  }
+
+  .strip { height: 48px; gap: 8px; }
+  .rdisp { padding: 0 10px; }
+  .rtxt { font-size: 10px; }
+  .ryear { font-size: 18px; }
+  .knob { width: 48px; height: 48px; }
+
+  .screen-bezel { padding: 6px; border-radius: 8px; }
+
+  .controls { grid-template-columns: repeat(6, 1fr); gap: 5px; padding-top: 4px; }
+  .btn { height: 32px; font-size: 9px; }
+
+  /* Era content — shrink for small screens */
+  .p2p-row { grid-template-columns: minmax(0,1fr) 60px 40px; font-size: 10px; padding: 4px 5px; }
+  .p2p-input { font-size: 10px; }
+  .album { width: 96px; height: 96px; font-size: 9px; padding: 6px; }
+  .cf-title { font-size: 13px; }
+  .cf-sub { font-size: 10px; }
+  .st-art { width: 64px; height: 64px; font-size: 16px; }
+  .st-h1 { font-size: 15px; }
+  .st-item { font-size: 11px; padding: 6px 8px; }
+  .era-2026 { font-size: 10px; padding: 10px; }
+
+  .scroll-hint { font-size: 9px; padding-top: 2px; }
+
+  /* W7 desktop */
+  .w7-desk { padding: 6px 6px 4px; place-items: start; padding-top: env(safe-area-inset-top, 0px); }
+  .w7-win { border-radius: 6px; max-height: none; padding: 0 4px 4px; height: min(100svh, 900px); }
+  .w7-title { height: 28px; font-size: 11px; }
+  .w7-btns span { width: 26px; height: 16px; font-size: 10px; }
+  .w7-btns span.x { width: 40px; }
+  .w7-bar { padding: 4px 6px; font-size: 11px; }
+  .w7-bar .nav { width: 22px; height: 22px; font-size: 10px; }
+  .w7-url { font-size: 11px; }
+
   .gf-side { display: none; }
-  .gf-main { padding: 14px 14px 20px; }
-  .gf-hero h2 { font-size: 24px; }
-  .gf-art { width: 96px; height: 96px; font-size: 20px; }
-  .gf-player { grid-template-columns: 1fr; gap: 6px; padding: 8px 12px; }
-  .gf-vol { display: none; }
+  .gf-main { padding: 12px 12px 18px; }
+  .gf-hero { gap: 12px; margin-bottom: 12px; }
+  .gf-art { width: 88px; height: 88px; font-size: 18px; }
+  .gf-hero h2 { font-size: 22px; margin: 3px 0 3px; }
+  .gf-hero p { font-size: 11px; }
+  .gf-actions { gap: 10px; margin: 3px 0 10px; }
+  .gf-play { width: 48px; height: 48px; font-size: 18px; }
+  .gf-chip { font-size: 10px; padding: 6px 10px; }
+  .gf-status { font-size: 10px; }
+
+  .gf-tracks { font-size: 12px; }
+  .gf-tracks th { font-size: 9px; padding: 5px 4px; }
+  .gf-tracks td { padding: 7px 4px; font-size: 11px; }
   .gf-tracks .hide-s { display: none; }
+
+  .gf-ad { margin: 14px 0 6px; padding: 10px 12px; font-size: 10px; }
+  .gf-cookie { font-size: 10px; padding: 6px 8px; }
+  .gf-player { grid-template-columns: 1fr; gap: 5px; padding: 6px 10px; font-size: 10px; }
+  .gf-vol { display: none; }
+  .gf-ctl .pp { width: 26px; height: 26px; font-size: 10px; }
+
+  .w7-file { width: 64px; height: 78px; padding-top: 14px; font-size: 9px; }
+  .w7-file-icon { width: 30px; height: 34px; }
+
+  /* Inspirations window */
+  .w7-inspire-win { width: min(100%, 920px); height: min(100svh, 700px); border-radius: 6px; }
+  .w7-inspire-body { padding: 14px 16px 18px; font-size: 12px; }
+  .w7-inspire-body h1 { font-size: 22px; margin: 0 0 5px; }
+  .w7-inspire-body h2 { font-size: 15px; margin: 16px 0 6px; }
+  .w7-inspire-body .chapter { margin: 12px 0; padding: 10px 12px; }
+  .w7-inspire-body .chapter h3 { font-size: 12px; }
+
+  .w7-task { height: 34px; gap: 6px; padding: 0 6px; }
+  .w7-orb { width: 26px; height: 26px; }
+  .w7-tb { height: 24px; min-width: 100px; padding: 0 8px; font-size: 10px; }
   .w7-tb:nth-child(n+3) { display: none; }
+  .w7-clock { font-size: 10px; }
+
+  /* Sisyphus / void on mobile */
+  .sisyphus-walker { width: 80px; height: 100px; margin-top: -50px; }
+  .void-msg { padding: 20px; }
+  .void-title { font-size: 22px; }
+  .void-sub { font-size: 12px; max-width: 300px; }
+  .void-msg button { padding: 9px 16px; font-size: 10px; }
 }
-@media (max-height: 560px) { .gf-player { grid-template-columns: 1fr 1.4fr; } .gf-ctl .row { margin-bottom: 2px; } }
+
+@media (max-height: 560px) {
+  .gf-player { grid-template-columns: 1fr 1.4fr; }
+  .gf-ctl .row { margin-bottom: 2px; }
+  .radio { height: min(100svh, 600px); }
+}
 @media (prefers-reduced-motion: reduce) { .w7.on, .w7-win.closing, .gf-play { animation: none; } }
 
 /* ---------- Sisyphus & Perpetual Stew Layer ---------- */
@@ -1953,4 +2039,3 @@ body.reels-mode .radio {
 </script>
 </body>
 </html>
-</body></html>

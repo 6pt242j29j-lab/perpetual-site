@@ -1587,6 +1587,9 @@ body.reels-mode .radio {
     })(t0);
   }
 
+  // AUTO state must be declared before first use (see w7Start auto block below)
+  let auto = false, autoPhase = '', autoT = 0, autoTimer = null;
+
   if (auto) {
     botResetTimer = setTimeout(function() {
       buildInspirations();
@@ -2004,7 +2007,6 @@ body.reels-mode .radio {
 
   // ---------- AUTO: plays the whole cycle hands-free, for screen recording ----------
   const autoBtn = document.getElementById('auto-toggle');
-  let auto = false, autoPhase = '', autoT = 0, autoTimer = null;
   function setAuto(on) {
     auto = on; autoPhase = on ? 'down' : '';
     autoBtn.classList.toggle('on', on);

@@ -461,16 +461,19 @@ body.reels-mode .radio {
 
 .prov-bar { flex: none; height: 2px; margin-top: 9px; border-radius: 2px; overflow: hidden; background: var(--hair); }
 .prov-bar i { display: block; height: 100%; width: 0; background: var(--accent);
-  transition: width .75s cubic-bezier(.4,0,.2,1), background .5s ease; }
+  transition: width .12s linear, background .5s ease; }
 
-.prov-mid { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center;
-  overflow-y: auto; overscroll-behavior: contain; padding: 10px 0 4px; }
+/* the deck — native scroll, same grammar as the page above */
+.prov-flow { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  position: relative;
+  scroll-snap-type: y proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  padding: 2px 0 4px; }
+.prov-flow::-webkit-scrollbar { display: none; }
 
-.prov-beat { display: flex; flex-direction: column; gap: 8px; max-width: 640px; }
-.prov-beat.enter { animation: beatIn .8s cubic-bezier(.2,.9,.3,1) both; }
-.prov-beat.leave { animation: beatOut .3s ease both; }
-@keyframes beatIn { from { opacity: 0; transform: translateY(16px); filter: blur(7px); } }
-@keyframes beatOut { to { opacity: 0; transform: translateY(-10px); filter: blur(5px); } }
+.prov-ex { display: flex; flex-direction: column; justify-content: center; gap: 8px;
+  max-width: 640px; scroll-snap-align: center; }
+
+body.prov-open { overflow: hidden; }
 
 .prov-num { font: 800 clamp(34px, 11vw, 76px)/0.86 var(--display); color: var(--accent);
   letter-spacing: .02em; opacity: .95; }
@@ -504,8 +507,9 @@ body.reels-mode .radio {
 .prov-choice { display: flex; gap: 8px; }
 .prov-choice[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) {
-  .prov-beat.enter, .prov-beat.leave, #prov.on { animation: none; }
+  #prov.on { animation: none; }
   .prov-cursor { animation: none; }
+  .prov-ex { filter: none !important; }
 }
 
 .w7-task { flex: none; height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 8px; background: linear-gradient(rgba(190,225,250,.55), rgba(70,120,170,.65) 55%, rgba(30,70,120,.8)); border-top: 1px solid rgba(255,255,255,.6); backdrop-filter: blur(8px); }
@@ -515,6 +519,11 @@ body.reels-mode .radio {
 .w7-cont { position: absolute; inset: 0; z-index: 8; display: none; place-items: center; background: #000; color: #c8e06a; font: 500 13px/1.8 var(--mono); letter-spacing: .12em; text-align: center; padding: 24px; transition: opacity .8s ease; }
 .w7-cont.on { display: grid; animation: voidIn .6s both; }
 .w7-cont.fade { opacity: 0; pointer-events: none; }
+.w7-cont.armed { cursor: pointer; }
+.w7-cont-hint { margin-top: 20px; font: 500 10px/1.8 var(--mono); letter-spacing: .24em;
+  color: #c8e06a; opacity: 0; transition: opacity .5s ease; }
+.w7-cont.armed .w7-cont-hint { opacity: .85; animation: hintPulse 2.2s ease-in-out infinite; }
+@keyframes hintPulse { 0%, 100% { opacity: .3; } 50% { opacity: .95; } }
 /* ---------- MOBILE FIXES ---------- */
 @media (max-width: 720px) {
   body { padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
@@ -590,7 +599,7 @@ body.reels-mode .radio {
 
   /* Provenance descent */
   .prov-stage { padding: calc(env(safe-area-inset-top, 0px) + 10px) 12px calc(env(safe-area-inset-bottom, 0px) + 10px); }
-  .prov-mid { padding: 6px 0 2px; }
+  .prov-flow { padding: 0; }
   .prov-bot { margin: 12px 0 10px; gap: 9px; }
   .prov-hint { display: none; }
   .prov-btn { padding: 10px 13px; }
@@ -836,7 +845,12 @@ body.reels-mode .radio {
     </div>
 
     <!-- Left behind on the desktop once the player closes -->
-    <div class="w7-cont" id="w7-cont"><div id="w7-cont-t">CONTINUING…</div></div>
+    <div class="w7-cont" id="w7-cont">
+      <div>
+        <div id="w7-cont-t">CONTINUING…</div>
+        <div class="w7-cont-hint" aria-hidden="true">SCROLL TO OPEN THE FILE</div>
+      </div>
+    </div>
     <div class="w7-file" id="w7-inspire-file" style="left: 24px; top: 86px;">
       <div class="w7-file-icon">▣</div>
       <div class="w7-file-doc">INSPIRATIONS</div>
@@ -856,7 +870,7 @@ body.reels-mode .radio {
         <span class="prov-count" id="prov-count">00 / 11</span>
       </div>
       <div class="prov-bar"><i id="prov-fill"></i></div>
-      <div class="prov-mid"><div class="prov-beat enter" id="prov-beat"></div></div>
+      <div class="prov-flow" id="prov-flow"></div>
       <div class="prov-bot">
         <span class="prov-face" id="prov-face">[ • _ • ]</span>
         <span class="prov-say" id="prov-say"></span>
@@ -864,7 +878,7 @@ body.reels-mode .radio {
       <div class="prov-foot">
         <button class="prov-btn" id="prov-back" type="button">← Back</button>
         <button class="prov-btn solid" id="prov-next" type="button">Next →</button>
-        <span class="prov-hint" id="prov-hint">tap to continue</span>
+        <span class="prov-hint" id="prov-hint">scroll to flow →</span>
         <div class="prov-choice" id="prov-choice" hidden>
           <button class="prov-btn solid" id="prov-again" type="button">Begin again</button>
           <button class="prov-btn" id="prov-stay" type="button">Stay in between</button>
@@ -1298,7 +1312,7 @@ body.reels-mode .radio {
     loop++;
     setMemo();
     escActive = false; stopEscape(); stewPrompt.classList.remove('done'); escWorld.innerHTML = '';
-    w7.classList.remove('on'); w7Cont.classList.remove('on', 'fade'); w7Win.classList.remove('closing'); w7Playing = false;
+    w7.classList.remove('on'); w7Cont.classList.remove('on', 'fade', 'armed'); w7Win.classList.remove('closing'); w7Playing = false;
     if (auto) autoTimer = setTimeout(() => { if (auto) autoPhase = 'down'; }, 1400);
     stewAnswered = false;
     sisyphusPush = 0;
@@ -1461,6 +1475,7 @@ body.reels-mode .radio {
   // ---------- PROVENANCE: the descent ----------
   const inspFile = document.getElementById('w7-inspire-file');
   const provEl = document.getElementById('prov');
+  const contEl = document.getElementById('w7-cont');
 
   // The file's own record of where it came from. Beat 0 is the header,
   // 1-10 are exhibits, 11 is the slot that stays open. Edit freely —
@@ -1578,7 +1593,7 @@ body.reels-mode .radio {
   const provName = document.getElementById('prov-name');
   const provCount = document.getElementById('prov-count');
   const provFill = document.getElementById('prov-fill');
-  const provBeat = document.getElementById('prov-beat');
+  const provFlow = document.getElementById('prov-flow');
   const provFace = document.getElementById('prov-face');
   const provSay = document.getElementById('prov-say');
   const provBack = document.getElementById('prov-back');
@@ -1590,7 +1605,7 @@ body.reels-mode .radio {
   const provFrame = provEl.querySelector('.prov-frame');
 
   const PROV_LAST = PROVENANCE.length - 1;
-  let provIdx = 0, provLock = false;
+  let provIdx = 0, provRaf = 0, provBuilt = false;
 
   function provHTML(b) {
     return '<div class="prov-num">' + b.num + '</div>' +
@@ -1601,7 +1616,7 @@ body.reels-mode .radio {
       '<div class="prov-line">' + (b.line || '<span class="prov-cursor"></span>') + '</div>';
   }
 
-  function paintProv() {
+  function paintProvChrome() {
     const b = PROVENANCE[provIdx];
     const last = provIdx === PROV_LAST;
     provEl.dataset.stage = b.stage;
@@ -1609,62 +1624,140 @@ body.reels-mode .radio {
     provName.textContent = b.name || 'PROVENANCE.DAT';
     provName.classList.toggle('renamed', !!b.renamed);
     provCount.textContent = String(provIdx).padStart(2, '0') + ' / ' + PROV_LAST;
-    provFill.style.width = (provIdx / PROV_LAST * 100).toFixed(2) + '%';
     provFace.textContent = b.face;
     provSay.textContent = b.say;
-    provBeat.innerHTML = provHTML(b);
     provBack.disabled = provIdx === 0;
     provNext.hidden = last;
     provHint.hidden = last;
     provChoice.hidden = !last;
-    provBeat.className = 'prov-beat';
-    void provBeat.offsetWidth;
-    provBeat.className = 'prov-beat enter';
   }
 
-  function provMove(d) {
-    if (provLock) return;
-    const n = provIdx + d;
-    if (n < 0 || n > PROV_LAST) return;
-    provLock = true;
-    provBeat.className = 'prov-beat leave';
-    tone(540 - provIdx * 16, 0.09, 'triangle', 0.03);
-    setTimeout(function () { provIdx = n; paintProv(); provLock = false; }, 300);
+  function buildProvFlow() {
+    if (provBuilt) return;
+    provBuilt = true;
+    PROVENANCE.forEach(function (b, i) {
+      const sec = document.createElement('section');
+      sec.className = 'prov-ex';
+      sec.setAttribute('data-ex', i);
+      sec.innerHTML = provHTML(b);
+      provFlow.appendChild(sec);
+    });
+  }
+
+  function sizeProvFlow() {
+    const h = provFlow.clientHeight;
+    if (!h) return;
+    const each = Math.round(h * 0.86);
+    const pad = Math.max(0, Math.round((h - each) / 2));
+    provFlow.style.paddingTop = pad + 'px';
+    provFlow.style.paddingBottom = pad + 'px';
+    for (let i = 0; i < provFlow.children.length; i++) {
+      provFlow.children[i].style.minHeight = each + 'px';
+    }
+  }
+
+  // As you scroll, each exhibit drifts, dims and blurs by its distance from
+  // the centre line — the inspirations flow through rather than flipping.
+  function onProvScroll() {
+    const nodes = provFlow.children;
+    if (!nodes.length) return;
+    const h = provFlow.clientHeight || 1;
+    const mid = provFlow.scrollTop + h * 0.5;
+    let best = 0, bestD = Infinity;
+
+    for (let i = 0; i < nodes.length; i++) {
+      const n = nodes[i];
+      const d = (n.offsetTop + n.offsetHeight * 0.5) - mid;
+      if (Math.abs(d) < bestD) { bestD = Math.abs(d); best = i; }
+      const k = Math.max(-1, Math.min(1, d / h));
+      const a = Math.abs(k);
+      n.style.opacity = (1 - Math.min(0.8, a * 1.15)).toFixed(3);
+      n.style.transform = 'translate3d(0,' + (-k * 30).toFixed(1) + 'px,0) scale(' + (1 - a * 0.035).toFixed(3) + ')';
+      n.style.filter = a > 0.04 ? 'blur(' + (a * 2.4).toFixed(2) + 'px)' : 'none';
+    }
+
+    const max = Math.max(1, provFlow.scrollHeight - h);
+    provFill.style.width = Math.min(100, (provFlow.scrollTop / max) * 100).toFixed(2) + '%';
+
+    if (best !== provIdx) { provIdx = best; paintProvChrome(); }
+  }
+
+  function queueProvScroll() {
+    if (provRaf) return;
+    provRaf = requestAnimationFrame(function () { provRaf = 0; onProvScroll(); });
+  }
+
+  function provGo(d) {
+    const n = Math.max(0, Math.min(PROV_LAST, provIdx + d));
+    const node = provFlow.children[n];
+    if (!node) return;
+    const h = provFlow.clientHeight;
+    const top = node.offsetTop - (h - node.offsetHeight) / 2;
+    provFlow.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    tone(540 - n * 16, 0.09, 'triangle', 0.03);
   }
 
   function openProv() {
-    provIdx = 0; provLock = true;
-    paintProv();
+    document.body.classList.add('prov-open');
     provEl.classList.add('on');
+    buildProvFlow();
+    provIdx = 0;
+    paintProvChrome();
     sfx.era();
-    setTimeout(function () { provLock = false; }, 380);
+    requestAnimationFrame(function () {
+      sizeProvFlow();
+      provFlow.scrollTop = 0;
+      onProvScroll();
+    });
   }
 
-  function closeProv() { provEl.classList.remove('on'); provLock = false; }
+  function closeProv() {
+    provEl.classList.remove('on');
+    document.body.classList.remove('prov-open');
+  }
 
   inspFile.addEventListener('click', openProv);
-  provNext.addEventListener('click', function () { provMove(1); });
-  provBack.addEventListener('click', function () { provMove(-1); });
+  provNext.addEventListener('click', function () { provGo(1); });
+  provBack.addEventListener('click', function () { provGo(-1); });
   provAgain.addEventListener('click', function () {
     closeProv();
     inspFile.classList.remove('visible');
     resetWholeStew();
   });
-  provStay.addEventListener('click', closeProv);
-
-  // tap the panel to walk further in
-  provEl.addEventListener('click', function (e) {
-    if (e.target.closest('button')) return;
-    if (provIdx === PROV_LAST) return;
-    provMove(1);
+  provStay.addEventListener('click', function () {
+    closeProv();
+    inspFile.classList.add('visible');
   });
 
-  window.addEventListener('keydown', function (e) {
+  provFlow.addEventListener('scroll', queueProvScroll, { passive: true });
+  window.addEventListener('resize', function () {
     if (!provEl.classList.contains('on')) return;
-    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') {
-      e.preventDefault(); e.stopImmediatePropagation(); provMove(1);
-    } else if (e.key === 'ArrowLeft') {
-      e.preventDefault(); e.stopImmediatePropagation(); provMove(-1);
+    sizeProvFlow();
+    onProvScroll();
+  });
+
+  // the black screen itself takes a scroll
+  function provFromBlack() {
+    if (!contEl.classList.contains('armed')) return;
+    contEl.classList.remove('armed');
+    contEl.classList.add('fade');
+    inspFile.classList.add('visible');
+    openProv();
+  }
+  contEl.addEventListener('wheel', provFromBlack, { passive: true });
+  contEl.addEventListener('touchmove', provFromBlack, { passive: true });
+  contEl.addEventListener('click', provFromBlack);
+
+  window.addEventListener('keydown', function (e) {
+    if (contEl.classList.contains('armed') && (e.key === 'ArrowDown' || e.key === ' ' || e.key === 'Enter')) {
+      provFromBlack();
+      return;
+    }
+    if (!provEl.classList.contains('on')) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown' || e.key === 'Enter') {
+      e.preventDefault(); e.stopImmediatePropagation(); provGo(1);
+    } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+      e.preventDefault(); e.stopImmediatePropagation(); provGo(-1);
     } else if (e.key === 'Escape') {
       e.stopImmediatePropagation(); closeProv();
     }
@@ -1727,7 +1820,7 @@ body.reels-mode .radio {
     document.getElementById('gf-ad').textContent = loop > 1 ? 'Welcome back. This is visit ' + loop + '. Nobody is counting. (The site is counting.)' : 'Upgrade to Premium Contentment. €0,00 / month. You are already enrolled.';
     gfStatus.textContent = MEMOS[(loop - 1) % MEMOS.length];
     gfBar.style.width = '0'; w7Playing = false;
-    w7Win.classList.remove('closing'); w7Cont.classList.remove('on', 'fade');
+    w7Win.classList.remove('closing'); w7Cont.classList.remove('on', 'fade', 'armed');
     gfPlay.textContent = '▶'; gfPP.textContent = '▶';
     tickClock();
     w7.classList.add('on');
@@ -1754,12 +1847,13 @@ body.reels-mode .radio {
         document.getElementById('w7-cont-t').innerHTML = 'CONTINUING THE JOURNEY...<br>FILE ' + pad3(loop + 1) + ' OPENING';
         sfx.yes();
         botResetTimer = setTimeout(function () {
-          w7Cont.classList.add('fade');
           if (auto) {
+            w7Cont.classList.add('fade');
+            document.getElementById('w7-inspire-file').classList.add('visible');
             openProv();
             botResetTimer = setTimeout(function () { closeProv(); resetWholeStew(); }, 11000);
           } else {
-            document.getElementById('w7-inspire-file').classList.add('visible');
+            w7Cont.classList.add('armed');
           }
         }, 1300);
       }, 600);

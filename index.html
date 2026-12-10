@@ -417,72 +417,104 @@ body.reels-mode .radio {
   font: 800 11px "Segoe UI", Tahoma, sans-serif; color: #123;
 }
 
-/* ---------- INSPIRATIONS WINDOW ---------- */
-.w7-inspire {
-  position: fixed; inset: 0; z-index: 70; display: none; flex-direction: column;
-  font-family: "Segoe UI", Tahoma, var(--sans); color: #111;
-  background: radial-gradient(120% 90% at 30% 20%, #6ec6e8 0%, #1d6fa5 38%, #0b2f55 100%);
+/* ---------- PROVENANCE: the descent into the file ----------
+   The archive bot walks you through eleven exhibits. The Windows 7 chrome
+   is a frame around them that recedes in three stages (a -> b -> c) until
+   only the album is left. Same dismemberment grammar as the radio. */
+#prov {
+  position: fixed; inset: 0; z-index: 75; display: none; background: #08070a;
+  --accent: #ffa43a; --mute: rgba(240,231,211,.64); --hair: rgba(255,164,58,.26); --solid-ink: #14110d;
 }
-.w7-inspire.on { display: flex; animation: w7in .6s cubic-bezier(.2,.9,.3,1) both; }
-.w7-inspire-win {
-  position: relative; min-width: 0; width: min(100%, 980px); height: min(100%, 700px);
-  display: flex; flex-direction: column; border-radius: 9px 9px 4px 4px;
-  background: rgba(150,200,235,.55); border: 1px solid rgba(255,255,255,.7);
-  padding: 0 7px 7px;
-  box-shadow: 0 0 0 1px rgba(0,0,0,.55), 0 24px 70px rgba(0,0,0,.6), inset 0 0 14px rgba(255,255,255,.5);
-  backdrop-filter: blur(6px);
+#prov.on { display: block; animation: provIn .65s ease both; }
+@keyframes provIn { from { opacity: 0; transform: scale(1.015); } }
+#prov[data-stage="a"] { --accent: #9c5c12; --mute: rgba(20,17,13,.6); --hair: rgba(20,17,13,.13); --solid-ink: #fdfcf8; }
+
+/* the OS chrome, receding */
+.prov-frame { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  opacity: var(--frame, 1); transition: opacity 1.15s cubic-bezier(.4,0,.2,1); }
+.prov-frame i { position: absolute; display: block; font-style: normal; }
+.prov-frame .desk { inset: 0; background: radial-gradient(120% 90% at 30% 20%, #6ec6e8 0%, #1d6fa5 38%, #0b2f55 100%); }
+.prov-frame .glass { inset: 2% 3% 7.5%; border-radius: 9px; background: rgba(150,200,235,.4);
+  border: 1px solid rgba(255,255,255,.55);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.45), 0 26px 70px rgba(0,0,0,.55), inset 0 0 20px rgba(255,255,255,.45); }
+.prov-frame .tb { left: 0; right: 0; bottom: 0; height: 34px;
+  background: linear-gradient(rgba(190,225,250,.45), rgba(70,120,170,.62) 55%, rgba(30,70,120,.8));
+  border-top: 1px solid rgba(255,255,255,.5); }
+
+.prov-stage { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column;
+  padding: calc(env(safe-area-inset-top, 0px) + 14px) clamp(14px, 5vw, 54px) calc(env(safe-area-inset-bottom, 0px) + 12px); }
+
+.prov-panel { flex: 1; min-height: 0; display: flex; flex-direction: column; border-radius: 8px;
+  transition: background .75s ease, color .75s ease, box-shadow .75s ease, padding .55s ease; }
+#prov[data-stage="a"] .prov-panel { background: #fdfcf8; color: #14110d; padding: clamp(16px, 3.6vw, 30px);
+  box-shadow: 0 22px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.65); }
+#prov[data-stage="b"] .prov-panel { background: rgba(10,9,8,.92); color: #f0e7d3; padding: clamp(16px, 3.6vw, 30px);
+  box-shadow: 0 22px 60px rgba(0,0,0,.6), inset 0 0 0 1px var(--hair); }
+#prov[data-stage="c"] .prov-panel { background: transparent; color: #f0e7d3; padding: 4px 0; box-shadow: none; }
+
+.prov-rail { flex: none; display: flex; align-items: center; gap: 10px;
+  font: 500 9px/1 var(--mono); letter-spacing: .17em; text-transform: uppercase; color: var(--mute); }
+.prov-name { color: var(--accent); border: 1px solid var(--hair); padding: 5px 7px; border-radius: 3px;
+  letter-spacing: .13em; transition: background .5s ease, color .5s ease, border-color .5s ease; }
+.prov-name.renamed { background: var(--accent); border-color: var(--accent); color: var(--solid-ink); font-weight: 700; }
+.prov-count { margin-left: auto; font-variant-numeric: tabular-nums; }
+
+.prov-bar { flex: none; height: 2px; margin-top: 9px; border-radius: 2px; overflow: hidden; background: var(--hair); }
+.prov-bar i { display: block; height: 100%; width: 0; background: var(--accent);
+  transition: width .75s cubic-bezier(.4,0,.2,1), background .5s ease; }
+
+.prov-mid { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center;
+  overflow-y: auto; overscroll-behavior: contain; padding: 10px 0 4px; }
+
+.prov-beat { display: flex; flex-direction: column; gap: 8px; max-width: 640px; }
+.prov-beat.enter { animation: beatIn .8s cubic-bezier(.2,.9,.3,1) both; }
+.prov-beat.leave { animation: beatOut .3s ease both; }
+@keyframes beatIn { from { opacity: 0; transform: translateY(16px); filter: blur(7px); } }
+@keyframes beatOut { to { opacity: 0; transform: translateY(-10px); filter: blur(5px); } }
+
+.prov-num { font: 800 clamp(34px, 11vw, 76px)/0.86 var(--display); color: var(--accent);
+  letter-spacing: .02em; opacity: .95; }
+.prov-kick { font: 500 9px/1.6 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--mute); }
+.prov-title { font: 800 clamp(22px, 6.2vw, 40px)/1.06 var(--display); letter-spacing: .01em; text-transform: uppercase; }
+.prov-sub { font: 400 clamp(12px, 3.2vw, 15px)/1.4 var(--sans); font-style: italic; color: var(--mute); }
+.prov-obj { font: 500 clamp(10px, 2.7vw, 12px)/1.75 var(--mono); color: var(--mute);
+  padding-left: 11px; border-left: 1px solid var(--hair); margin-top: 4px; }
+.prov-line { font: 400 clamp(15px, 4.2vw, 22px)/1.45 var(--sans); margin-top: 6px; letter-spacing: -.005em; }
+.prov-cursor { display: inline-block; width: .55em; height: 1.05em; background: var(--accent);
+  vertical-align: -.12em; animation: provBlink 1.15s steps(2) infinite; }
+@keyframes provBlink { 50% { opacity: 0; } }
+
+.prov-bot { flex: none; display: flex; align-items: flex-start; gap: 12px; margin: 16px 0 14px; }
+.prov-face { flex: none; font: 700 clamp(11px, 3vw, 14px)/1.5 var(--mono); color: var(--accent);
+  white-space: pre; letter-spacing: .04em; }
+.prov-say { font: 400 clamp(11px, 2.9vw, 13px)/1.55 var(--mono); color: var(--mute);
+  border-left: 1px solid var(--hair); padding-left: 12px; max-width: 470px; }
+
+.prov-foot { flex: none; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.prov-btn { font: 600 9.5px/1 var(--mono); letter-spacing: .15em; text-transform: uppercase;
+  padding: 11px 15px; border-radius: 4px; cursor: pointer; -webkit-appearance: none;
+  border: 1px solid var(--hair); background: transparent; color: var(--accent);
+  transition: background .18s ease, border-color .18s ease, opacity .2s ease; }
+.prov-btn:hover { background: rgba(255,164,58,.14); border-color: var(--accent); }
+.prov-btn.solid { background: var(--accent); border-color: var(--accent); color: var(--solid-ink); font-weight: 700; }
+.prov-btn.solid:hover { filter: brightness(1.12); }
+.prov-btn:disabled { opacity: .3; pointer-events: none; }
+.prov-hint { margin-left: auto; font: 500 9px/1 var(--mono); letter-spacing: .15em;
+  text-transform: uppercase; color: var(--mute); opacity: .7; }
+.prov-choice { display: flex; gap: 8px; }
+.prov-choice[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .prov-beat.enter, .prov-beat.leave, #prov.on { animation: none; }
+  .prov-cursor { animation: none; }
 }
-.w7-inspire-win.closing { animation: w7out .55s ease-in forwards; }
-.w7-inspire-title {
-  display: flex; justify-content: space-between; align-items: center; height: 30px;
-  padding-left: 4px; color: #000; font-size: 12px; text-shadow: 0 0 8px #fff, 0 0 3px #fff;
-}
-.w7-inspire-title span.t { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.w7-inspire-btns {
-  display: flex; border: 1px solid rgba(0,0,0,.5); border-top: 0;
-  border-radius: 0 0 5px 5px; overflow: hidden; box-shadow: inset 0 0 4px rgba(255,255,255,.6); flex: none;
-}
-.w7-inspire-btns span {
-  width: 28px; height: 18px; display: grid; place-items: center; font-size: 11px;
-  background: linear-gradient(#e8f1fa, #b4cde6 50%, #9bb9d9 52%, #c8def2); color: #123;
-}
-.w7-inspire-btns span.x {
-  width: 44px; background: linear-gradient(#e9a495, #c9422b 50%, #b02a14 52%, #d9775f);
-  color: #fff; text-shadow: 0 0 2px #000; cursor: pointer;
-}
-.w7-inspire-body {
-  flex: 1; min-height: 0; overflow-y: auto; padding: 16px 18px 20px;
-  background: #fff; color: #111; font-size: 13px; line-height: 1.6;
-}
-.w7-inspire-body h1 {
-  font: 800 28px/1.2 "Segoe UI", Tahoma, sans-serif; color: #111; margin: 0 0 6px;
-  letter-spacing: .02em;
-}
-.w7-inspire-body h2 {
-  font: 600 16px/1.3 "Segoe UI", Tahoma, sans-serif; color: #123; margin: 22px 0 8px;
-  border-bottom: 2px solid #c8e06a; padding-bottom: 4px;
-}
-.w7-inspire-body p { margin: 0 0 10px; color: #222; }
-.w7-inspire-body ul { margin: 6px 0 14px; padding-left: 20px; color: #222; }
-.w7-inspire-body ul li { margin: 4px 0; }
-.w7-inspire-body .chapter {
-  margin: 16px 0; padding: 12px 14px; background: #f5f9fd; border: 1px solid #d9e6f4;
-  border-radius: 4px;
-}
-.w7-inspire-body .chapter h3 {
-  font: 600 13px/1 "Segoe UI", Tahoma, sans-serif; color: #123; margin: 0 0 6px;
-  text-transform: uppercase; letter-spacing: .1em;
-}
-.w7-inspire-body .chapter p { margin: 0 0 6px; font-size: 12px; }
-.w7-inspire-body .chapter ul { margin: 0; padding-left: 18px; font-size: 12px; }
-.w7-inspire-body .chapter ul li { margin: 3px 0; color: #444; }
 
 .w7-task { flex: none; height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 8px; background: linear-gradient(rgba(190,225,250,.55), rgba(70,120,170,.65) 55%, rgba(30,70,120,.8)); border-top: 1px solid rgba(255,255,255,.6); backdrop-filter: blur(8px); }
 .w7-orb { width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0, #8fd4ff 25%, #1f6fbf 62%, #0b3566); border: 1px solid rgba(255,255,255,.7); box-shadow: 0 0 8px rgba(120,200,255,.8); flex: none; }
 .w7-tb { height: 28px; min-width: 120px; padding: 0 10px; display: flex; align-items: center; color: #fff; font-size: 11px; border: 1px solid rgba(255,255,255,.5); border-radius: 3px; background: rgba(255,255,255,.2); text-shadow: 0 0 3px #000; overflow: hidden; white-space: nowrap; }
 .w7-clock { margin-left: auto; color: #fff; font-size: 11px; text-align: right; line-height: 1.2; text-shadow: 0 0 3px #000; flex: none; }
-.w7-cont { position: absolute; inset: 0; z-index: 8; display: none; place-items: center; background: #000; color: #c8e06a; font: 500 13px/1.8 var(--mono); letter-spacing: .12em; text-align: center; padding: 24px; }
+.w7-cont { position: absolute; inset: 0; z-index: 8; display: none; place-items: center; background: #000; color: #c8e06a; font: 500 13px/1.8 var(--mono); letter-spacing: .12em; text-align: center; padding: 24px; transition: opacity .8s ease; }
 .w7-cont.on { display: grid; animation: voidIn .6s both; }
+.w7-cont.fade { opacity: 0; pointer-events: none; }
 /* ---------- MOBILE FIXES ---------- */
 @media (max-width: 720px) {
   body { padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
@@ -556,13 +588,13 @@ body.reels-mode .radio {
   .w7-file { width: 64px; height: 78px; padding-top: 14px; font-size: 9px; }
   .w7-file-icon { width: 30px; height: 34px; }
 
-  /* Inspirations window */
-  .w7-inspire-win { width: min(100%, 920px); height: min(100svh, 700px); border-radius: 6px; }
-  .w7-inspire-body { padding: 14px 16px 18px; font-size: 12px; }
-  .w7-inspire-body h1 { font-size: 22px; margin: 0 0 5px; }
-  .w7-inspire-body h2 { font-size: 15px; margin: 16px 0 6px; }
-  .w7-inspire-body .chapter { margin: 12px 0; padding: 10px 12px; }
-  .w7-inspire-body .chapter h3 { font-size: 12px; }
+  /* Provenance descent */
+  .prov-stage { padding: calc(env(safe-area-inset-top, 0px) + 10px) 12px calc(env(safe-area-inset-bottom, 0px) + 10px); }
+  .prov-mid { padding: 6px 0 2px; }
+  .prov-bot { margin: 12px 0 10px; gap: 9px; }
+  .prov-hint { display: none; }
+  .prov-btn { padding: 10px 13px; }
+  .prov-frame .glass { inset: 1% 2% 9%; }
 
   .w7-task { height: 34px; gap: 6px; padding: 0 6px; }
   .w7-orb { width: 26px; height: 26px; }
@@ -800,29 +832,46 @@ body.reels-mode .radio {
         <div class="gf-ctl"><div class="row"><span>⏮</span><button class="pp" id="gf-pp" type="button" aria-label="Play">▶</button><span>⏭</span></div><div class="gf-bar"><i id="gf-bar"></i></div></div>
         <div class="gf-vol">Volume 100% (locked)</div>
       </div>
-      <div class="w7-cont" id="w7-cont"><div id="w7-cont-t">CONTINUING…</div></div>
-      <!-- Inspirations file icon on the desktop (appears after the player closes) -->
-      <div class="w7-file" id="w7-inspire-file" style="left: 130px; top: 120px;">
-        <div class="w7-file-icon">▣</div>
-        <div class="w7-file-doc">INSPIRATIONS</div>
-        <div style="font: 8px/1 'Segoe UI', Tahoma, sans-serif; color: #777; letter-spacing: .05em;">.TXT</div>
-      </div>
+      <!-- Inspirations open as the provenance descent (#prov), below -->
+    </div>
 
-      <!-- Inspirations window (hidden by default) -->
-      <div class="w7-inspire" id="w7-inspire">
-        <div class="w7-inspire-win" id="w7-inspire-win">
-          <div class="w7-inspire-title">
-            <span class="t">INSPIRATIONS.TXT — Generic Enterprises Archive</span>
-            <div class="w7-inspire-btns">
-              <span class="x">×</span>
-            </div>
-          </div>
-          <div class="w7-inspire-body" id="w7-inspire-body"></div>
+    <!-- Left behind on the desktop once the player closes -->
+    <div class="w7-cont" id="w7-cont"><div id="w7-cont-t">CONTINUING…</div></div>
+    <div class="w7-file" id="w7-inspire-file" style="left: 24px; top: 86px;">
+      <div class="w7-file-icon">▣</div>
+      <div class="w7-file-doc">INSPIRATIONS</div>
+      <div style="font: 8px/1 'Segoe UI', Tahoma, sans-serif; color: #777; letter-spacing: .05em;">.TXT</div>
+    </div>
+  </div>
+  <div class="w7-task"><span class="w7-orb"></span><span class="w7-tb">GenericFM — Browser 8</span><span class="w7-tb">case_file.exe</span><span class="w7-clock" id="w7-clock">12:00<br>07-12-2026</span></div>
+</div>
+
+<!-- PROVENANCE: the file opens and the archive bot walks you down into it -->
+<div id="prov" data-stage="a" role="dialog" aria-label="Provenance record">
+  <div class="prov-frame" aria-hidden="true"><i class="desk"></i><i class="glass"></i><i class="tb"></i></div>
+  <div class="prov-stage">
+    <div class="prov-panel">
+      <div class="prov-rail">
+        <span class="prov-name" id="prov-name">PROVENANCE.DAT</span>
+        <span class="prov-count" id="prov-count">00 / 11</span>
+      </div>
+      <div class="prov-bar"><i id="prov-fill"></i></div>
+      <div class="prov-mid"><div class="prov-beat enter" id="prov-beat"></div></div>
+      <div class="prov-bot">
+        <span class="prov-face" id="prov-face">[ • _ • ]</span>
+        <span class="prov-say" id="prov-say"></span>
+      </div>
+      <div class="prov-foot">
+        <button class="prov-btn" id="prov-back" type="button">← Back</button>
+        <button class="prov-btn solid" id="prov-next" type="button">Next →</button>
+        <span class="prov-hint" id="prov-hint">tap to continue</span>
+        <div class="prov-choice" id="prov-choice" hidden>
+          <button class="prov-btn solid" id="prov-again" type="button">Begin again</button>
+          <button class="prov-btn" id="prov-stay" type="button">Stay in between</button>
         </div>
       </div>
     </div>
   </div>
-  <div class="w7-task"><span class="w7-orb"></span><span class="w7-tb">GenericFM — Browser 8</span><span class="w7-tb">case_file.exe</span><span class="w7-clock" id="w7-clock">12:00<br>07-12-2026</span></div>
 </div>
 
 <main class="stage" id="stage">
@@ -1249,7 +1298,7 @@ body.reels-mode .radio {
     loop++;
     setMemo();
     escActive = false; stopEscape(); stewPrompt.classList.remove('done'); escWorld.innerHTML = '';
-    w7.classList.remove('on'); w7Cont.classList.remove('on'); w7Win.classList.remove('closing'); w7Playing = false;
+    w7.classList.remove('on'); w7Cont.classList.remove('on', 'fade'); w7Win.classList.remove('closing'); w7Playing = false;
     if (auto) autoTimer = setTimeout(() => { if (auto) autoPhase = 'down'; }, 1400);
     stewAnswered = false;
     sisyphusPush = 0;
@@ -1268,8 +1317,8 @@ body.reels-mode .radio {
     codeMirror.textContent = codeMirror.dataset.orig;
     applyFileTag();
     document.getElementById('w7-inspire-file').classList.remove('visible');
-    document.getElementById('w7-inspire').classList.remove('on', 'closing');
-    document.getElementById('w7-inspire-body').innerHTML = '';
+    const _prov = document.getElementById('prov');
+    if (_prov) _prov.classList.remove('on');
     window.scrollTo({ top: 0, behavior: 'auto' });
     lastScrollY = 0;
     currentChIdx = -1;
@@ -1409,94 +1458,216 @@ body.reels-mode .radio {
       botResetTimer = setTimeout(resetWholeStew, 2800);
     }
   }
-  // ---------- INSPIRATIONS FILE ----------
+  // ---------- PROVENANCE: the descent ----------
   const inspFile = document.getElementById('w7-inspire-file');
-  const inspWin = document.getElementById('w7-inspire');
-  const inspBody = document.getElementById('w7-inspire-body');
-  const inspClose = inspWin.querySelector('.w7-inspire-btns span.x');
+  const provEl = document.getElementById('prov');
 
-  const INSPIRATIONS = {
-    intro: {
-      title: 'INSPIRATIONS.TXT',
-      subtitle: 'Generic Enterprises Archive — bwam Journey Album',
-      lines: [
-        'Every song has a "you" that is never defined.',
-        'Music, a person, or something else.',
-        'Be who you want to be, or create your own destiny.'
-      ]
-    },
-    chapters: [
-      { num: 1, name: 'Always there', song: '—', status: 'Song ready',
-        insp: ['Your dad humming in the kitchen, 2003.', 'The first chord that never left.', 'Amber on charcoal, always there.'] },
-      { num: 2, name: 'The name', song: 'Short interlude', status: 'Interlude',
-        insp: ['A name whispered between tracks.', 'Generic Enterprises filing cabinet.', 'The word bwam before it had meaning.'] },
-      { num: 3, name: 'Learning together', song: 'To write', status: 'To write',
-        insp: ['Two people learning the same instrument.', 'Passenger seat, moving to driver.', 'Shared tempo, shared key.'] },
-      { num: 4, name: 'Alone', song: '"Not gaze but face"', status: 'Song ready',
-        insp: ['Looking at someone instead of through them.', 'Silence that has weight.', 'The glass between you and the room.'] },
-      { num: 5, name: 'Playing together', song: '"The glass in which I see"', status: 'Song ready',
-        insp: ['Reflection as collaboration.', 'Instruments answering each other.', 'Together, alone, together.'] },
-      { num: 6, name: 'Detours', song: '"Take the scraps"', status: 'Song ready',
-        insp: ['Wrong turns that became the route.', 'Scraps stitched into something whole.', 'The detour is the destination.'] },
-      { num: 7, name: 'Making things alone', song: '"Your the melody"', status: 'Song ready',
-        insp: ['One voice in an empty room.', 'Your dad\'s melody, passed down.', 'Alone is not lonely.'] },
-      { num: 8, name: 'Be Here', song: 'The EP, maybe as an ad-style interlude', status: 'Released',
-        insp: ['Black and white only.', 'Amber title cards on charcoal.', 'An EP as advertisement for presence.'] },
-      { num: 9, name: 'Passing it on', song: '"Takes off his shoes"', status: 'Song ready',
-        insp: ['Shoes by the door, a gesture of welcome.', 'Teaching the next generation.', 'Your dad, from first chapter to last.'] },
-      { num: 10, name: 'In between', song: '"In liminal"', status: 'Song ready',
-        insp: ['The space between songs.', 'Liminal light at 4am.', 'Where the journey never ends.'] }
-    ],
-    extras: {
-      title: 'Extras',
-      items: [
-        'The overthinking song — loops that never resolve.',
-        '"Getaway from here" — possible live closer.',
-        'Source code as case file. Generic Enterprises, subject ' + pad3(loop) + '.'
-      ]
-    }
-  };
+  // The file's own record of where it came from. Beat 0 is the header,
+  // 1-10 are exhibits, 11 is the slot that stays open. Edit freely —
+  // this array IS the payload. Swap in your real objects and memories.
+  const PROVENANCE = [
+    { num: '00', stage: 'a', frame: 1, name: 'PROVENANCE.DAT',
+      kick: 'GENERIC ENTERPRISES // PROVENANCE RECORD',
+      title: 'Where this came from',
+      sub: 'subject: bwam  ·  exhibits: 11  ·  author: [none entered]',
+      obj: 'provenance (n.) — the record of a thing\u2019s origin.',
+      line: 'Nothing in this file is evidence. All of it is true.',
+      face: '[ • _ • ]',
+      say: 'You opened the file. Nobody opens the file.' },
 
-  function buildInspirations() {
-    const INS = INSPIRATIONS;
-    let html = '<h1>' + INS.intro.title + '</h1>';
-    html += '<p style="font: 10px/1.4 var(--mono); color: #777; margin-bottom: 18px;">' + INS.intro.subtitle + '</p>';
-    html += '<div style="background: #f5f9fd; border: 1px dashed #c8e06a; padding: 12px 14px; border-radius: 4px; margin-bottom: 22px;">';
-    INS.intro.lines.forEach(function(l) { html += '<p style="margin: 0 0 6px; font-size: 12px; color: #222;">' + l + '</p>'; });
-    html += '</div>';
+    { num: '01', stage: 'a', frame: .96,
+      kick: 'EXHIBIT 01 // ALWAYS THERE',
+      title: 'The back seat',
+      sub: '\u201Calways there\u201D — song ready',
+      obj: 'a car, 2003. dashboard lights. someone else driving.',
+      line: 'Music was there before I had a word for it. He drove, I listened, nobody had to explain the arrangement.',
+      face: '[ • _ • ]',
+      say: 'Start where it started. Keep your hands off the dial.' },
 
-    html += '<h2>The Journey — Ten Chapters</h2>';
-    INS.chapters.forEach(function(ch) {
-      html += '<div class="chapter">';
-      html += '<h3>Chapter ' + ch.num + ' — ' + ch.name + '</h3>';
-      html += '<p><b>Song:</b> ' + ch.song + ' &nbsp;|&nbsp; <b>Status:</b> ' + ch.status + '</p>';
-      html += '<ul>';
-      ch.insp.forEach(function(i) { html += '<li>' + i + '</li>'; });
-      html += '</ul>';
-      html += '</div>';
-    });
+    { num: '02', stage: 'a', frame: .9,
+      kick: 'EXHIBIT 02 // THE NAME',
+      title: 'Four letters on a spine',
+      sub: 'short interlude — interlude',
+      obj: 'bwam, written in biro on a tape case.',
+      line: 'It meant nothing yet. I said it out loud until it did.',
+      face: '[ • _ • ]',
+      say: 'This one is not even a song. It is the sound of deciding.' },
 
-    html += '<h2>' + INS.extras.title + '</h2>';
-    html += '<ul>';
-    INS.extras.items.forEach(function(i) { html += '<li>' + i + '</li>'; });
-    html += '</ul>';
+    { num: '03', stage: 'b', frame: .82,
+      kick: 'EXHIBIT 03 // LEARNING TOGETHER',
+      title: 'Two chairs, one amp',
+      sub: 'to write — status: to write',
+      obj: 'wrong notes, repeated until they were right.',
+      line: 'Someone showed me the shape of it. Then we both got worse before we got better. That was the lesson.',
+      face: '[ ⊙ _ ⊙ ]',
+      say: 'Careful. This exhibit is unfinished. It is still happening.' },
 
-    html += '<p style="margin-top: 30px; font: 10px/1.4 var(--mono); color: #777; text-transform: uppercase; letter-spacing: .15em;">End of file. Close to return to the journey.</p>';
-    inspBody.innerHTML = html;
+    { num: '04', stage: 'b', frame: .62,
+      kick: 'EXHIBIT 04 // ALONE',
+      title: 'Not gaze but face',
+      sub: '\u201Cnot gaze but face\u201D — song ready',
+      obj: 'a room at 2am. one lamp. no audience.',
+      line: 'Not gaze but face. Looking at a thing instead of through it — and letting it look back the same way.',
+      face: '[ ⊙ _ ⊙ ]',
+      say: 'You are on your own now. I will not pretend that is sad.' },
+
+    { num: '05', stage: 'b', frame: .48,
+      kick: 'EXHIBIT 05 // PLAYING TOGETHER',
+      title: 'The glass in which I see',
+      sub: '\u201Cthe glass in which I see\u201D — song ready',
+      obj: 'a window at night with your own reflection in it.',
+      line: 'The glass in which I see. You, or me, or the room. Never resolved. I stopped trying to resolve it.',
+      face: '[ • ᴗ • ]',
+      say: 'Back out. Briefly. Everything is better with someone in the room.' },
+
+    { num: '06', stage: 'b', frame: .34,
+      kick: 'EXHIBIT 06 // DETOURS',
+      title: 'Take the scraps',
+      sub: '\u201Ctake the scraps\u201D — song ready',
+      obj: 'a folder of half-songs, none of them good.',
+      line: 'The wrong exit was the route. I know that now, and I would take it again.',
+      face: '[ • ᴗ • ]',
+      say: 'Wrong turn. Keep it anyway. That is the entire instruction.' },
+
+    { num: '07', stage: 'c', frame: .22,
+      kick: 'EXHIBIT 07 // MAKING THINGS ALONE',
+      title: 'Your the melody',
+      sub: '\u201Cyour the melody\u201D — song ready',
+      obj: 'one microphone. the door shut.',
+      line: 'The grammar is wrong and it stays wrong. It is the only line in this file I refuse to fix.',
+      face: '[ • ᴗ • ]',
+      say: 'Here is where you stopped waiting for permission. I noticed.' },
+
+    { num: '08', stage: 'c', frame: .13,
+      kick: 'EXHIBIT 08 // BE HERE',
+      title: 'Colour off',
+      sub: 'the EP — released',
+      obj: 'a test card. monochrome.',
+      line: 'An advertisement for being present. Everything in this one is black, white, and true.',
+      face: '[ ◕ ◡ ◕ ]',
+      say: 'The only chapter I am not permitted to tint. Not one drop of amber.' },
+
+    { num: '09', stage: 'c', frame: .06,
+      kick: 'EXHIBIT 09 // PASSING IT ON',
+      title: 'Shoes by the door',
+      sub: '\u201Ctakes off his shoes\u201D — song ready',
+      obj: 'a pair of shoes, inside the door. size unknown.',
+      line: 'He takes off his shoes when he comes in. That is the whole song. That is the whole inheritance.',
+      face: '[ ◕ ◡ ◕ ]',
+      say: 'This is the part that is not about you. Try to stay in it.' },
+
+    { num: '10', stage: 'c', frame: 0,
+      kick: 'EXHIBIT 10 // IN BETWEEN',
+      title: 'In liminal',
+      sub: '\u201Cin liminal\u201D — song ready',
+      obj: 'the gap between two songs, enlarged.',
+      line: 'Not the songs. The space after them. That is where I actually live.',
+      face: '[ ; _ ; ]',
+      say: 'Last exhibit. After this I have nothing scheduled.' },
+
+    { num: '11', stage: 'c', frame: 0, pending: true, renamed: true, name: 'INSPIRATIONS.TXT',
+      kick: 'EXHIBIT 11 // STATUS: PENDING',
+      title: 'Still being made',
+      sub: '',
+      obj: 'one slot, left open on purpose. two more in the drawer, unfiled: the overthinking song · \u201Cgetaway from here\u201D, live closer.',
+      line: '',
+      face: '[   · ·   ]',
+      say: 'You keep asking who I am. I am the part of you that files things.' }
+  ];
+
+  const provName = document.getElementById('prov-name');
+  const provCount = document.getElementById('prov-count');
+  const provFill = document.getElementById('prov-fill');
+  const provBeat = document.getElementById('prov-beat');
+  const provFace = document.getElementById('prov-face');
+  const provSay = document.getElementById('prov-say');
+  const provBack = document.getElementById('prov-back');
+  const provNext = document.getElementById('prov-next');
+  const provHint = document.getElementById('prov-hint');
+  const provChoice = document.getElementById('prov-choice');
+  const provAgain = document.getElementById('prov-again');
+  const provStay = document.getElementById('prov-stay');
+  const provFrame = provEl.querySelector('.prov-frame');
+
+  const PROV_LAST = PROVENANCE.length - 1;
+  let provIdx = 0, provLock = false;
+
+  function provHTML(b) {
+    return '<div class="prov-num">' + b.num + '</div>' +
+      '<div class="prov-kick">' + b.kick + '</div>' +
+      '<div class="prov-title">' + b.title + '</div>' +
+      (b.sub ? '<div class="prov-sub">' + b.sub + '</div>' : '') +
+      (b.obj ? '<div class="prov-obj">' + b.obj + '</div>' : '') +
+      '<div class="prov-line">' + (b.line || '<span class="prov-cursor"></span>') + '</div>';
   }
 
-  inspFile.addEventListener('click', function() {
-    buildInspirations();
-    inspWin.classList.add('on');
+  function paintProv() {
+    const b = PROVENANCE[provIdx];
+    const last = provIdx === PROV_LAST;
+    provEl.dataset.stage = b.stage;
+    provFrame.style.opacity = b.frame;
+    provName.textContent = b.name || 'PROVENANCE.DAT';
+    provName.classList.toggle('renamed', !!b.renamed);
+    provCount.textContent = String(provIdx).padStart(2, '0') + ' / ' + PROV_LAST;
+    provFill.style.width = (provIdx / PROV_LAST * 100).toFixed(2) + '%';
+    provFace.textContent = b.face;
+    provSay.textContent = b.say;
+    provBeat.innerHTML = provHTML(b);
+    provBack.disabled = provIdx === 0;
+    provNext.hidden = last;
+    provHint.hidden = last;
+    provChoice.hidden = !last;
+    provBeat.className = 'prov-beat';
+    void provBeat.offsetWidth;
+    provBeat.className = 'prov-beat enter';
+  }
+
+  function provMove(d) {
+    if (provLock) return;
+    const n = provIdx + d;
+    if (n < 0 || n > PROV_LAST) return;
+    provLock = true;
+    provBeat.className = 'prov-beat leave';
+    tone(540 - provIdx * 16, 0.09, 'triangle', 0.03);
+    setTimeout(function () { provIdx = n; paintProv(); provLock = false; }, 300);
+  }
+
+  function openProv() {
+    provIdx = 0; provLock = true;
+    paintProv();
+    provEl.classList.add('on');
+    sfx.era();
+    setTimeout(function () { provLock = false; }, 380);
+  }
+
+  function closeProv() { provEl.classList.remove('on'); provLock = false; }
+
+  inspFile.addEventListener('click', openProv);
+  provNext.addEventListener('click', function () { provMove(1); });
+  provBack.addEventListener('click', function () { provMove(-1); });
+  provAgain.addEventListener('click', function () {
+    closeProv();
+    inspFile.classList.remove('visible');
+    resetWholeStew();
+  });
+  provStay.addEventListener('click', closeProv);
+
+  // tap the panel to walk further in
+  provEl.addEventListener('click', function (e) {
+    if (e.target.closest('button')) return;
+    if (provIdx === PROV_LAST) return;
+    provMove(1);
   });
 
-  inspClose.addEventListener('click', function() {
-    inspWin.classList.remove('on');
-    inspWin.classList.add('closing');
-    setTimeout(function() {
-      inspWin.classList.remove('closing');
-      resetWholeStew();
-    }, 550);
+  window.addEventListener('keydown', function (e) {
+    if (!provEl.classList.contains('on')) return;
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') {
+      e.preventDefault(); e.stopImmediatePropagation(); provMove(1);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault(); e.stopImmediatePropagation(); provMove(-1);
+    } else if (e.key === 'Escape') {
+      e.stopImmediatePropagation(); closeProv();
+    }
   });
 
   btnStewYes.addEventListener('click', () => {
@@ -1556,7 +1727,7 @@ body.reels-mode .radio {
     document.getElementById('gf-ad').textContent = loop > 1 ? 'Welcome back. This is visit ' + loop + '. Nobody is counting. (The site is counting.)' : 'Upgrade to Premium Contentment. €0,00 / month. You are already enrolled.';
     gfStatus.textContent = MEMOS[(loop - 1) % MEMOS.length];
     gfBar.style.width = '0'; w7Playing = false;
-    w7Win.classList.remove('closing'); w7Cont.classList.remove('on');
+    w7Win.classList.remove('closing'); w7Cont.classList.remove('on', 'fade');
     gfPlay.textContent = '▶'; gfPP.textContent = '▶';
     tickClock();
     w7.classList.add('on');
@@ -1582,33 +1753,21 @@ body.reels-mode .radio {
         w7Cont.classList.add('on');
         document.getElementById('w7-cont-t').innerHTML = 'CONTINUING THE JOURNEY...<br>FILE ' + pad3(loop + 1) + ' OPENING';
         sfx.yes();
-        botResetTimer = setTimeout(resetWholeStew, 2200);
+        botResetTimer = setTimeout(function () {
+          w7Cont.classList.add('fade');
+          if (auto) {
+            openProv();
+            botResetTimer = setTimeout(function () { closeProv(); resetWholeStew(); }, 11000);
+          } else {
+            document.getElementById('w7-inspire-file').classList.add('visible');
+          }
+        }, 1300);
       }, 600);
     })(t0);
   }
 
   // AUTO state must be declared before first use (see w7Start auto block below)
   let auto = false, autoPhase = '', autoT = 0, autoTimer = null;
-
-  if (auto) {
-    botResetTimer = setTimeout(function() {
-      buildInspirations();
-      inspWin.classList.add('on');
-      botResetTimer = setTimeout(function() {
-        inspWin.classList.remove('on');
-        inspWin.classList.add('closing');
-        setTimeout(function() {
-          inspWin.classList.remove('closing');
-          resetWholeStew();
-        }, 550);
-      }, 7000);
-    }, 1000);
-  } else {
-    botResetTimer = setTimeout(function() {
-      const inspFile = document.getElementById('w7-inspire-file');
-      if (inspFile) inspFile.classList.add('visible');
-    }, 1000);
-  }
 
   gfPlay.addEventListener('click', w7Start);
   gfPP.addEventListener('click', w7Start);

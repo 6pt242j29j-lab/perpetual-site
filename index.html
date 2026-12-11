@@ -6,7 +6,7 @@
 <title>bwam Personnel File</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@500;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Doto:wght@500;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
 /* Layout concept: one brushed-metal car radio pinned to the screen is a time machine.
    Scrolling tunes its dial from 2003 to 2026 across bwam's 10 album chapters—running a
@@ -732,6 +732,604 @@ body.prov-open { overflow: hidden; }
 }
 .stew-choice:hover { background: rgba(255, 164, 58, 0.26); transform: translateY(-1px); }
 .stew-choice.no-btn { border-color: rgba(240, 231, 211, 0.28); background: rgba(240, 231, 211, 0.06); color: var(--cream); }
+
+/* ===================================================================
+   REQUIRED READING — Generic Enterprises orientation portal
+   Self-contained. Every rule is scoped under #required-reading.
+   Corporate layer: flat, cool, aligned. Human layer: cream, amber, rotated.
+   =================================================================== */
+#required-reading {
+  --rr-paper: #eef0f2;
+  --rr-edge: #cfd4d9;
+  --rr-ink: #1b1f24;
+  --rr-dim: #5d666f;
+  --rr-rule: #d6dade;
+  --rr-cream: #f0e7d3;
+  --rr-amber: #8a5a14;
+  --rr-red: #b3261e;
+  --rr-pass: #2d6a4f;
+  --rr-hand: 'Caveat', 'Segoe Script', cursive;
+  --rr-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --rr-sans: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --rr-gut: max(16px, env(safe-area-inset-left));
+
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(28px, 6vw, 64px) 0 clamp(40px, 8vw, 80px);
+  background: var(--rr-paper);
+  color: var(--rr-ink);
+  font-family: var(--rr-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+  isolation: isolate;
+}
+#required-reading *, #required-reading *::before, #required-reading *::after { box-sizing: border-box; }
+#required-reading :where(h1, h2, h3, p, ul, ol, li, figure) { margin: 0; }
+#required-reading :where(ul, ol) { padding: 0; list-style: none; }
+
+/* --- page frame ------------------------------------------------------ */
+#required-reading .rr-sheet {
+  width: 100%;
+  max-width: 780px;
+  min-width: 0;
+  margin-inline: auto;
+  padding-inline: var(--rr-gut);
+}
+
+/* perforated edge, so it reads as a torn-off form */
+#required-reading .rr-holes {
+  display: none;
+}
+
+/* --- masthead -------------------------------------------------------- */
+#required-reading .rr-mast {
+  border-top: 3px solid var(--rr-ink);
+  padding-top: 14px;
+}
+#required-reading .rr-mast-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  justify-content: space-between;
+  font: 500 11px/1.4 var(--rr-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rr-dim);
+  min-width: 0;
+}
+#required-reading .rr-mast-meta > * { min-width: 0; overflow-wrap: anywhere; }
+#required-reading .rr-mast h1 {
+  margin-top: 14px;
+  font: 600 clamp(20px, 5.2vw, 29px)/1.16 var(--rr-sans);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+#required-reading .rr-mast h1 span {
+  display: block;
+  font: 500 12px/1.5 var(--rr-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rr-dim);
+  margin-bottom: 8px;
+}
+#required-reading .rr-lede {
+  margin-top: 14px;
+  max-width: 56ch;
+  color: #333a41;
+  font-size: 16px;
+  text-wrap: pretty;
+}
+
+/* --- exhibit shell --------------------------------------------------- */
+#required-reading .rr-ex {
+  position: relative;
+  margin-top: clamp(30px, 6vw, 52px);
+  padding-top: 18px;
+  border-top: 1px solid var(--rr-rule);
+  min-width: 0;
+  /* rotated notes and stamps live inside; never let them widen the page */
+  overflow: clip;
+}
+#required-reading .rr-ex-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  font: 500 11px/1.4 var(--rr-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rr-dim);
+  min-width: 0;
+}
+#required-reading .rr-ex-head b {
+  font-weight: 600;
+  color: var(--rr-ink);
+  letter-spacing: 0.14em;
+}
+#required-reading .rr-ex-head .rr-dot { color: var(--rr-edge); }
+#required-reading .rr-ex-title {
+  margin-top: 8px;
+  font: 600 clamp(17px, 4.2vw, 21px)/1.25 var(--rr-sans);
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+#required-reading .rr-ex-note {
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--rr-dim);
+  max-width: 56ch;
+  text-wrap: pretty;
+}
+
+/* --- handwritten note (human layer) ---------------------------------- */
+#required-reading .rr-hand {
+  position: relative;
+  display: inline-block;
+  max-width: min(100%, 40ch);
+  margin-top: 16px;
+  padding: 14px 16px 15px;
+  background: var(--rr-cream);
+  color: var(--rr-amber);
+  font: 400 clamp(18px, 4.6vw, 21px)/1.28 var(--rr-hand);
+  border-radius: 2px;
+  box-shadow: 0 1px 1px rgba(20, 17, 13, 0.08), 0 8px 18px -10px rgba(20, 17, 13, 0.35);
+  transform: rotate(var(--rr-tilt, -1.5deg));
+  transform-origin: 18% 0;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+#required-reading .rr-hand::after {
+  /* taped corner */
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 22px;
+  width: 58px;
+  height: 15px;
+  background: rgba(214, 198, 160, 0.72);
+  border-left: 1px solid rgba(160, 140, 100, 0.35);
+  border-right: 1px solid rgba(160, 140, 100, 0.35);
+  transform: rotate(-2.2deg);
+}
+#required-reading .rr-hand em { font-style: italic; }
+#required-reading .rr-hand .rr-strike { text-decoration: line-through; text-decoration-thickness: 1px; opacity: 0.72; }
+
+/* --- redaction bars: black strips that slide away on view ------------- */
+#required-reading .rr-redact {
+  display: inline-block;
+  position: relative;
+  color: inherit;
+  vertical-align: baseline;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#required-reading .rr-redact::before {
+  content: '';
+  position: absolute;
+  inset: 0.08em -0.14em 0.02em;
+  background: var(--rr-ink);
+  border-radius: 1px;
+  transform-origin: right center;
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--rr-d, 0ms);
+}
+#required-reading .rr-seen .rr-redact::before,
+#required-reading .rr-redact.rr-open::before { transform: scaleX(0); }
+
+/* --- stamps ---------------------------------------------------------- */
+#required-reading .rr-stamp {
+  display: inline-block;
+  padding: 7px 13px 8px;
+  border: 2.5px solid currentColor;
+  border-radius: 3px;
+  font: 600 13px/1.2 var(--rr-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rr-amber);
+  background: rgba(240, 231, 211, 0.55);
+  transform: rotate(var(--rr-tilt, -3deg)) scale(0.82);
+  opacity: 0;
+  transition: transform 0.42s cubic-bezier(0.3, 1.6, 0.5, 1), opacity 0.22s ease;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+#required-reading .rr-stamp.rr-in { transform: rotate(var(--rr-tilt, -3deg)) scale(1); opacity: 0.94; }
+
+/* --- Exhibit A: the Saab radio --------------------------------------- */
+#required-reading .rr-a-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  margin-top: 16px;
+}
+#required-reading .rr-radio {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 16px 16px 18px;
+  border: 1px solid var(--rr-edge);
+  border-radius: 4px;
+  background: linear-gradient(180deg, #f7f8f9, #e7eaed);
+  box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(20, 17, 13, 0.07);
+  min-width: 0;
+  overflow: clip;
+}
+#required-reading .rr-radio.playing { border-color: #b9c2ca; }
+#required-reading .rr-radio-meta { min-width: 0; }
+#required-reading .rr-radio-band {
+  font: 600 11px/1.4 var(--rr-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rr-dim);
+}
+#required-reading .rr-radio-read {
+  margin-top: 4px;
+  font: 500 15px/1.35 var(--rr-mono);
+  color: var(--rr-ink);
+  min-height: 1.35em;
+  overflow-wrap: anywhere;
+}
+#required-reading .rr-radio.playing .rr-radio-read { color: var(--rr-pass); }
+
+/* one-thumb knob: 56px, toggles on tap, no drag */
+#required-reading .rr-knob {
+  --rr-on: 0;
+  position: relative;
+  width: 56px;
+  height: 56px;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 2px solid #9aa3ab;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 38%, #fdfdfe, #dfe3e7 62%, #c3c9cf);
+  box-shadow: inset 0 -2px 4px rgba(20, 17, 13, 0.14), 0 2px 4px rgba(20, 17, 13, 0.12);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: box-shadow 0.16s ease;
+}
+#required-reading .rr-knob::before {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 3px;
+  height: 15px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: #4b545c;
+  transform-origin: 50% 21px;
+  transform: rotate(calc(-135deg + var(--rr-on) * 270deg));
+  transition: transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+#required-reading .rr-knob[aria-checked='true'] { border-color: #6f7a83; box-shadow: inset 0 -2px 4px rgba(20, 17, 13, 0.18), 0 0 0 3px rgba(45, 106, 79, 0.16); }
+#required-reading .rr-knob:focus-visible { outline: 3px solid #2d6a4f; outline-offset: 3px; }
+#required-reading .rr-knob:active { box-shadow: inset 0 2px 5px rgba(20, 17, 13, 0.22); }
+
+/* the EXIT AHEAD sign that slides across the lit band */
+#required-reading .rr-exit {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: max-content;
+  max-width: 100%;
+  display: grid;
+  place-items: center;
+  padding: 0 14px;
+  background: #1e4d33;
+  color: #d8f0c8;
+  font: 600 12px/1 var(--rr-mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  transform: translateX(-105%);
+  pointer-events: none;
+  will-change: transform;
+}
+#required-reading .rr-exit.rr-slide { animation: rr-exit-slide 2s linear forwards; }
+@keyframes rr-exit-slide {
+  from { transform: translateX(-105%); }
+  to   { transform: translateX(0); }
+}
+#required-reading .rr-exit::after { content: '→'; margin-left: 10px; font-size: 15px; }
+
+/* result + retry */
+#required-reading .rr-verdict {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--rr-edge);
+  background: #f6f7f8;
+  font-size: 16px;
+  color: #333a41;
+  min-width: 0;
+}
+#required-reading .rr-verdict.pass { border-left-color: var(--rr-pass); color: #1f4d38; background: #eef5f0; }
+#required-reading .rr-verdict.fail { border-left-color: var(--rr-red); color: #7a1c16; background: #fbf0ef; }
+#required-reading .rr-verdict[hidden] { display: none; }
+
+/* --- shared button --------------------------------------------------- */
+#required-reading .rr-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--rr-ink);
+  border-radius: 3px;
+  background: var(--rr-ink);
+  color: #f4f6f7;
+  font: 600 13px/1 var(--rr-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: manipulation;
+  text-decoration: none;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+#required-reading .rr-btn:hover { background: #303740; }
+#required-reading .rr-btn:focus-visible { outline: 3px solid #2d6a4f; outline-offset: 2px; }
+#required-reading .rr-btn[disabled] { opacity: 0.42; cursor: not-allowed; }
+#required-reading .rr-btn.ghost { background: transparent; color: var(--rr-ink); }
+#required-reading .rr-btn.ghost:hover { background: rgba(27, 31, 36, 0.07); }
+#required-reading .rr-btn[hidden] { display: none; }
+#required-reading .rr-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+/* --- Exhibit B: two stations ----------------------------------------- */
+#required-reading .rr-dial-wrap { margin-top: 18px; min-width: 0; }
+#required-reading .rr-dial-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font: 500 11px/1.4 var(--rr-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rr-dim);
+  min-width: 0;
+}
+#required-reading .rr-dial-labels span { min-width: 0; overflow-wrap: anywhere; }
+#required-reading .rr-dial-labels span:last-child { text-align: right; }
+
+#required-reading .rr-range {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  margin: 2px 0 0;
+  padding: 0;
+  background: transparent;
+  cursor: ew-resize;
+  touch-action: none;
+}
+#required-reading .rr-range::-webkit-slider-runnable-track {
+  height: 3px; border-radius: 2px;
+  background: linear-gradient(90deg, #7a5a2e, #9aa3ab);
+}
+#required-reading .rr-range::-moz-range-track {
+  height: 3px; border-radius: 2px;
+  background: linear-gradient(90deg, #7a5a2e, #9aa3ab);
+}
+#required-reading .rr-range::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 44px; height: 44px; margin-top: -20.5px;
+  border: 2px solid #6f7a83; border-radius: 50%;
+  background: radial-gradient(circle at 50% 36%, #ffffff, #dfe3e7 64%, #c3c9cf);
+  box-shadow: 0 2px 5px rgba(20, 17, 13, 0.2), inset 0 1px 0 #fff;
+}
+#required-reading .rr-range::-moz-range-thumb {
+  width: 44px; height: 44px;
+  border: 2px solid #6f7a83; border-radius: 50%;
+  background: radial-gradient(circle at 50% 36%, #ffffff, #dfe3e7 64%, #c3c9cf);
+  box-shadow: 0 2px 5px rgba(20, 17, 13, 0.2), inset 0 1px 0 #fff;
+}
+#required-reading .rr-range:focus-visible { outline: 3px solid #2d6a4f; outline-offset: 2px; border-radius: 22px; }
+
+/* the two cards share one grid cell and cross-fade */
+#required-reading .rr-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 12px;
+  min-width: 0;
+}
+#required-reading .rr-cards > * { grid-area: 1 / 1; min-width: 0; }
+#required-reading .rr-card {
+  padding: 15px 16px 16px;
+  border: 1px solid var(--rr-edge);
+  border-radius: 4px;
+  background: #fbfcfc;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  overflow-wrap: anywhere;
+}
+#required-reading .rr-card[data-side='jazz'] { border-left: 3px solid #7a5a2e; }
+#required-reading .rr-card[data-side='country'] { border-left: 3px solid #2d5c6e; }
+#required-reading .rr-card[hidden] { display: none; }
+#required-reading .rr-card.out { opacity: 0; }
+#required-reading .rr-card-k {
+  font: 600 11px/1.4 var(--rr-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rr-dim);
+}
+#required-reading .rr-card-t { margin-top: 5px; font: 600 clamp(16px, 4vw, 18px)/1.3 var(--rr-sans); }
+#required-reading .rr-card-l { margin-top: 6px; font-size: 15px; color: #4a525a; }
+
+/* --- Exhibit C: hands timeline --------------------------------------- */
+#required-reading .rr-time { position: relative; margin-top: 20px; padding-left: 26px; min-width: 0; }
+#required-reading .rr-time::before {
+  content: '';
+  position: absolute; top: 6px; bottom: 6px; left: 7px;
+  width: 2px; background: var(--rr-rule);
+}
+#required-reading .rr-stop { position: relative; padding: 0 0 26px; min-width: 0; }
+#required-reading .rr-stop:last-child { padding-bottom: 0; }
+#required-reading .rr-stop::before {
+  content: '';
+  position: absolute; top: 5px; left: -25px;
+  width: 12px; height: 12px;
+  border: 2px solid var(--rr-dim); border-radius: 50%;
+  background: var(--rr-paper);
+}
+#required-reading .rr-stop.rr-now::before { border-color: var(--rr-amber); background: var(--rr-amber); }
+#required-reading .rr-stop-k {
+  font: 500 11px/1.4 var(--rr-mono);
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--rr-dim);
+}
+#required-reading .rr-stop-t {
+  margin-top: 3px;
+  font: 600 clamp(16px, 4vw, 18px)/1.3 var(--rr-sans);
+  overflow-wrap: anywhere;
+}
+#required-reading .rr-stop-l { margin-top: 4px; font-size: 15px; color: #4a525a; max-width: 52ch; }
+#required-reading .rr-stamp-slot { display: block; margin-top: 9px; }
+
+/* --- Exhibit D: mandatory viewing ------------------------------------ */
+#required-reading .rr-view { margin-top: 16px; border-top: 1px solid var(--rr-rule); min-width: 0; }
+#required-reading .rr-view li {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px;
+  padding: 12px 0; border-bottom: 1px solid var(--rr-rule); min-width: 0;
+}
+#required-reading .rr-view .rr-n {
+  flex: 0 0 auto; min-width: 38px;
+  font: 500 11px/1.4 var(--rr-mono); letter-spacing: 0.1em; color: var(--rr-dim);
+}
+#required-reading .rr-view .rr-t { flex: 1 1 12ch; min-width: 0; font-size: 16px; overflow-wrap: anywhere; }
+#required-reading .rr-view .rr-tag {
+  flex: 0 0 auto;
+  font: 500 10px/1.5 var(--rr-mono);
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--rr-dim);
+}
+#required-reading .rr-format {
+  margin-top: 18px; padding: 14px 16px;
+  border: 1px dashed var(--rr-edge); border-radius: 4px;
+  font-size: 15px; color: #333a41; min-width: 0; overflow-wrap: anywhere;
+}
+#required-reading .rr-format b {
+  display: block; margin-bottom: 6px;
+  font: 600 11px/1.4 var(--rr-mono);
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--rr-dim);
+}
+
+/* --- sign-off -------------------------------------------------------- */
+#required-reading .rr-sign {
+  margin-top: clamp(34px, 7vw, 56px);
+  padding-top: 20px;
+  border-top: 3px solid var(--rr-ink);
+  min-width: 0;
+}
+#required-reading .rr-pad-wrap {
+  position: relative;
+  margin-top: 14px;
+  border: 1px solid var(--rr-edge);
+  border-radius: 4px;
+  background: #fbfcfc;
+  overflow: clip;
+}
+#required-reading .rr-pad-line {
+  position: absolute;
+  left: 16px; right: 16px; bottom: 40px;
+  border-bottom: 1px solid #c7ccd1;
+  pointer-events: none;
+}
+#required-reading canvas.rr-canvas {
+  display: block;
+  width: 100%;
+  height: 190px;
+  touch-action: none;       /* signing never scrolls the page */
+  cursor: crosshair;
+  border-radius: 4px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+#required-reading .rr-pad-hint {
+  position: absolute;
+  left: 16px; bottom: 12px;
+  font: 500 11px/1.4 var(--rr-mono);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: #9aa3ab;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+#required-reading .rr-pad-wrap.rr-inked .rr-pad-hint { opacity: 0; }
+#required-reading .rr-sign-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center; }
+#required-reading .rr-sign-state {
+  font: 500 11px/1.5 var(--rr-mono);
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--rr-dim);
+}
+
+#required-reading .rr-cleared { margin-top: 16px; min-width: 0; }
+#required-reading .rr-cleared .rr-stamp {
+  font-size: clamp(15px, 4vw, 19px);
+  padding: 10px 16px 11px;
+  color: var(--rr-amber);
+  --rr-tilt: -4deg;
+}
+#required-reading .rr-after { margin-top: 18px; }
+#required-reading .rr-after[hidden] { display: none; }
+#required-reading .rr-presave-note {
+  margin-top: 10px;
+  font: 500 11px/1.5 var(--rr-mono);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--rr-dim);
+  overflow-wrap: anywhere;
+}
+#required-reading .rr-foot {
+  margin-top: 34px; padding-top: 14px;
+  border-top: 1px solid var(--rr-rule);
+  font: 500 10px/1.6 var(--rr-mono);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: #8b949c;
+  overflow-wrap: anywhere;
+}
+
+/* note sits under the exhibit body on phones, beside it on wider screens */
+@media (min-width: 680px) {
+  #required-reading .rr-note-wrap { float: right; width: min(42%, 240px); margin: 0 0 14px 22px; }
+  #required-reading .rr-hand { max-width: 100%; }
+}
+
+/* the placeholder stage that "Continue" jumps to */
+#next {
+  min-height: 30svh;
+  display: grid;
+  place-items: center;
+  background: #e4e7ea;
+  color: #7c858d;
+  font: 500 11px/1.6 var(--rr-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 40px max(16px, env(safe-area-inset-left));
+  border-top: 1px solid #cfd4d9;
+  scroll-margin-top: 0;
+}
+
+/* --- reduced motion: no travel, final state only --------------------- */
+@media (prefers-reduced-motion: reduce) {
+  #required-reading .rr-redact::before { transition: none; transform: scaleX(0); }
+  #required-reading .rr-stamp { transition: none; opacity: 0.94; transform: rotate(var(--rr-tilt, -3deg)) scale(1); }
+  #required-reading .rr-exit.rr-slide { animation: none; transform: translateX(0); }
+  #required-reading .rr-knob::before { transition: none; }
+  #required-reading .rr-card { transition: none; }
+  #required-reading .rr-hand { transform: none; }
+  #required-reading .rr-pad-hint { transition: none; }
+}
+
+/* --- small phones: tighten layout, never the touch targets ----------- */
+@media (max-width: 400px) {
+  #required-reading canvas.rr-canvas { height: 170px; }
+  #required-reading .rr-radio { padding: 14px; gap: 10px; }
+}
+
 </style>
 </head>
 <body>
@@ -860,7 +1458,149 @@ body.prov-open { overflow: hidden; }
   <div class="w7-task"><span class="w7-orb"></span><span class="w7-tb">GenericFM — Browser 8</span><span class="w7-tb">case_file.exe</span><span class="w7-clock" id="w7-clock">12:00<br>07-12-2026</span></div>
 </div>
 
+<!-- REQUIRED READING: Generic Enterprises orientation. Form 27-B must be read before clearance. -->
+<section id="required-reading" aria-labelledby="rr-h1">
+  <div class="rr-sheet">
+
+    <header class="rr-mast">
+      <div class="rr-mast-meta">
+        <span>Generic Enterprises</span>
+        <span>Orientation</span>
+        <span>Form 27-B</span>
+      </div>
+      <h1 id="rr-h1"><span>Declaration of Influences</span>Before you are cleared, we need to know what made you.</h1>
+      <p class="rr-lede">New employees must declare all influences before clearance. Please do not skip. Skipping is not available on your plan.</p>
+    </header>
+
+    <!-- Exhibit A ---------------------------------------------------- -->
+    <article class="rr-ex" id="rr-a" aria-labelledby="rr-a-t">
+      <div class="rr-ex-head"><b>Exhibit A</b><span class="rr-dot">·</span><span>The Saab</span></div>
+      <h2 class="rr-ex-title" id="rr-a-t">A radio was always on. Learn when to turn it off.</h2>
+      <p class="rr-ex-note">The unit plays. Somewhere in the next six seconds the sign appears. <strong>Switch it off within two seconds of seeing it.</strong></p>
+
+      <div class="rr-a-body">
+        <div class="rr-radio" id="rr-radio">
+          <div class="rr-radio-meta">
+            <div class="rr-radio-band">SAAB 900 · FM</div>
+            <div class="rr-radio-read" id="rr-radio-read" role="status" aria-live="polite">OFF</div>
+          </div>
+          <div class="rr-exit" id="rr-exit" aria-hidden="true">Exit ahead</div>
+          <button class="rr-knob" id="rr-knob" type="button" role="switch" aria-checked="false" aria-label="Radio power"></button>
+        </div>
+
+        <div>
+          <div class="rr-verdict" id="rr-verdict" role="status" aria-live="polite" hidden></div>
+          <div class="rr-actions">
+            <button class="rr-btn ghost" id="rr-retry" type="button" hidden>Retry</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Exhibit B ---------------------------------------------------- -->
+    <article class="rr-ex" id="rr-b" aria-labelledby="rr-b-t">
+      <div class="rr-ex-head"><b>Exhibit B</b><span class="rr-dot">·</span><span>Two stations</span></div>
+      <h2 class="rr-ex-title" id="rr-b-t">One car had two radios in it.</h2>
+      <p class="rr-ex-note">Turn the dial between the two. Both are listed as legitimate sources of instruction.</p>
+
+      <div class="rr-dial-wrap">
+        <div class="rr-dial-labels" aria-hidden="true"><span>Jazz</span><span>Country</span></div>
+        <input class="rr-range" id="rr-dial" type="range" min="0" max="100" value="0" step="1"
+               aria-label="Dial between jazz and country" aria-valuetext="Jazz">
+        <div class="rr-cards">
+          <div class="rr-card" data-side="jazz">
+            <div class="rr-card-k" id="rr-card-j-k"></div>
+            <div class="rr-card-t" id="rr-card-j-t"></div>
+            <div class="rr-card-l" id="rr-card-j-l"></div>
+          </div>
+          <div class="rr-card out" data-side="country" hidden>
+            <div class="rr-card-k" id="rr-card-c-k"></div>
+            <div class="rr-card-t" id="rr-card-c-t"></div>
+            <div class="rr-card-l" id="rr-card-c-l"></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="rr-note-wrap">
+        <div class="rr-hand" style="--rr-tilt:-1.6deg" id="rr-b-hand"></div>
+      </aside>
+    </article>
+
+    <!-- Exhibit C ---------------------------------------------------- -->
+    <article class="rr-ex" id="rr-c" aria-labelledby="rr-c-t">
+      <div class="rr-ex-head"><b>Exhibit C</b><span class="rr-dot">·</span><span>Hands</span></div>
+      <h2 class="rr-ex-title" id="rr-c-t">In order of appearance.</h2>
+      <p class="rr-ex-note">Declare the instruments. Declare what replaced them. Note the current custodian of item two.</p>
+
+      <div class="rr-time" id="rr-stops"></div>
+
+      <aside class="rr-note-wrap">
+        <div class="rr-hand" style="--rr-tilt:1.8deg" id="rr-c-hand"></div>
+      </aside>
+    </article>
+
+    <!-- Exhibit D ---------------------------------------------------- -->
+    <article class="rr-ex" id="rr-d" aria-labelledby="rr-d-t">
+      <div class="rr-ex-head"><b>Exhibit D</b><span class="rr-dot">·</span><span>Mandatory viewing</span></div>
+      <h2 class="rr-ex-title" id="rr-d-t">Material consulted. Titles only.</h2>
+      <p class="rr-ex-note">No quotations are reproduced. Quotes are a licensing matter and have been <span class="rr-redact">removed by legal</span>.</p>
+
+      <ul class="rr-view" id="rr-view"></ul>
+
+      <div class="rr-format">
+        <b>Format influences</b>
+        <span id="rr-format-text"></span>
+      </div>
+
+      <aside class="rr-note-wrap">
+        <div class="rr-hand" style="--rr-tilt:-2.2deg" id="rr-d-hand"></div>
+      </aside>
+    </article>
+
+    <!-- Sign-off ----------------------------------------------------- -->
+    <section class="rr-sign" id="rr-sign" aria-labelledby="rr-sign-t">
+      <div class="rr-ex-head"><b>Section 5</b><span class="rr-dot">·</span><span>Sign-off</span></div>
+      <h2 class="rr-ex-title" id="rr-sign-t">Sign to confirm every influence above is true and complete.</h2>
+      <p class="rr-ex-note">Use a finger, a stylus, or the mouse. The signature is not stored or sent anywhere.</p>
+
+      <div class="rr-pad-wrap" id="rr-pad-wrap">
+        <canvas class="rr-canvas" id="rr-canvas" role="img" aria-label="Signature pad. Draw your signature with a finger, stylus, or mouse."></canvas>
+        <span class="rr-pad-line" aria-hidden="true"></span>
+        <span class="rr-pad-hint" aria-hidden="true">Sign here</span>
+      </div>
+
+      <div class="rr-sign-tools">
+        <button class="rr-btn ghost" id="rr-clear" type="button" disabled>Clear</button>
+        <span class="rr-sign-state" id="rr-sign-state">Awaiting signature</span>
+      </div>
+
+      <div class="rr-cleared">
+        <span class="rr-stamp" id="rr-cleared" aria-live="polite">Cleared: Driver</span>
+      </div>
+
+      <div class="rr-after" id="rr-after" hidden>
+        <div class="rr-actions">
+          <a class="rr-btn" id="rr-continue" href="#next">Continue</a>
+          <a class="rr-btn ghost" id="rr-presave" href="#" hidden>Pre-save</a>
+        </div>
+        <p class="rr-presave-note" id="rr-presave-note">Pre-save: opening soon</p>
+      </div>
+
+      <div class="rr-foot">
+        Generic Enterprises — Human Resources — Form 27-B — retained indefinitely, or until it is not.
+      </div>
+    </section>
+
+  </div>
+</section>
+
+<!-- Placeholder for whatever follows the orientation. Content to come. -->
+<section id="next" aria-label="Next section">
+  <p>Next — not yet cleared for viewing</p>
+</section>
+
 <!-- PROVENANCE: the file opens and the archive bot walks you down into it -->
+
 <div id="prov" data-stage="a" role="dialog" aria-label="Provenance record">
   <div class="prov-frame" aria-hidden="true"><i class="desk"></i><i class="glass"></i><i class="tb"></i></div>
   <div class="prov-stage">
@@ -2292,5 +3032,427 @@ body.prov-open { overflow: hidden; }
   requestAnimationFrame(animate);
 })();
 </script>
+
+<!-- ============================================================
+     REQUIRED READING — all copy lives in RR_COPY below.
+     Edit text there; no markup changes needed.
+     ============================================================ -->
+<script>
+(() => {
+  'use strict';
+
+  // ----- PASTE THE PRE-SAVE LINK HERE. Empty string = "opening soon". -----
+  const PRESAVE_URL = '';
+
+  const RR_COPY = {
+    a: {
+      on: 'ON — 87.6 FM',
+      off: 'OFF',
+      exit: 'Exit ahead',
+      playMs: 6000,       // time before the sign appears
+      windowMs: 2000,     // time you have to switch off
+      pass: 'You were quiet at the exit. Cleared.',
+      fail: 'You missed the exit.'
+    },
+    b: {
+      jazz: {
+        k: 'Station 1 · Jazz',
+        t: 'Dad',
+        l: 'Dr. John, in the front seat, on the way to nowhere in particular.'
+      },
+      country: {
+        k: 'Station 2 · Country',
+        t: 'Mom',
+        l: 'Alan Jackson, then Colter Wall — the same road, a different way of saying it.'
+      },
+      note: '[BRAM NOTE: why both mattered]'
+    },
+    c: [
+      { k: 'First',  t: 'Drums',     l: 'Timing before melody. Everything after this is built on the count.' },
+      { k: 'Second', t: 'Guitar',    l: 'The one that got carried around, lent out, and never fully returned.', stamp: 'Currently on loan. Being played.' },
+      { k: 'Third',  t: 'FL Studio', l: 'The room got smaller and the whole band fit inside it.', now: true }
+    ],
+    cNote: '[BRAM NOTE: the hands remember]',
+    d: [
+      { n: '01', t: 'The Good Place', tag: 'Situational' },
+      { n: '02', t: 'Breaking Bad',   tag: 'Structural' },
+      { n: '03', t: 'The Office',     tag: 'Pacing' },
+      { n: '04', t: 'MCU films',      tag: 'Scale' }
+    ],
+    dFormat: 'Spider-Verse, Deadpool, the TVA',
+    dNote: '[BRAM NOTE: format is a feeling]',
+    cleared: 'Cleared: Driver',
+    awaiting: 'Awaiting signature',
+    signed: 'Signed. Not stored.',
+    presaveSoon: 'Pre-save: opening soon'
+  };
+
+  const root = document.getElementById('required-reading');
+  if (!root) return;
+
+  const $ = id => document.getElementById(id);
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- fill static copy ---------- */
+  (function fillCopy() {
+    $('rr-card-j-k').textContent = RR_COPY.b.jazz.k;
+    $('rr-card-j-t').textContent = RR_COPY.b.jazz.t;
+    $('rr-card-j-l').textContent = RR_COPY.b.jazz.l;
+    $('rr-card-c-k').textContent = RR_COPY.b.country.k;
+    $('rr-card-c-t').textContent = RR_COPY.b.country.t;
+    $('rr-card-c-l').textContent = RR_COPY.b.country.l;
+    $('rr-b-hand').textContent = RR_COPY.b.note;
+
+    const stops = $('rr-stops');
+    RR_COPY.c.forEach(item => {
+      const row = document.createElement('div');
+      row.className = 'rr-stop' + (item.now ? ' rr-now' : '');
+      const k = document.createElement('div');
+      k.className = 'rr-stop-k';
+      k.textContent = item.k;
+      const t = document.createElement('div');
+      t.className = 'rr-stop-t';
+      t.textContent = item.t;
+      const l = document.createElement('div');
+      l.className = 'rr-stop-l';
+      l.textContent = item.l;
+      row.append(k, t, l);
+      if (item.stamp) {
+        const slot = document.createElement('span');
+        slot.className = 'rr-stamp-slot';
+        const st = document.createElement('span');
+        st.className = 'rr-stamp';
+        st.style.setProperty('--rr-tilt', '2.4deg');
+        st.textContent = item.stamp;
+        slot.appendChild(st);
+        row.appendChild(slot);
+      }
+      stops.appendChild(row);
+    });
+    $('rr-c-hand').textContent = RR_COPY.cNote;
+
+    const view = $('rr-view');
+    RR_COPY.d.forEach(item => {
+      const li = document.createElement('li');
+      const n = document.createElement('span');
+      n.className = 'rr-n';
+      n.textContent = item.n;
+      const t = document.createElement('span');
+      t.className = 'rr-t';
+      t.textContent = item.t;   // textContent: titles are never parsed as markup
+      const tag = document.createElement('span');
+      tag.className = 'rr-tag';
+      tag.textContent = item.tag;
+      li.append(n, t, tag);
+      view.appendChild(li);
+    });
+    $('rr-format-text').textContent = RR_COPY.dFormat;
+    $('rr-d-hand').textContent = RR_COPY.dNote;
+
+    $('rr-cleared').textContent = RR_COPY.cleared;
+    $('rr-sign-state').textContent = RR_COPY.awaiting;
+    $('rr-presave-note').textContent = RR_COPY.presaveSoon;
+    $('rr-exit').textContent = RR_COPY.a.exit;
+    $('rr-radio-read').textContent = RR_COPY.a.off;
+  })();
+
+  /* ---------- reveal-on-view: stamps thump, redactions slide ---------- */
+  (function reveal() {
+    const targets = root.querySelectorAll('.rr-ex, .rr-sign');
+    const revealOne = el => {
+      el.classList.add('rr-seen');
+      el.querySelectorAll('.rr-stamp').forEach((s, i) => {
+        setTimeout(() => s.classList.add('rr-in'), reduce ? 0 : 120 + i * 90);
+      });
+    };
+    if (reduce || !('IntersectionObserver' in window)) {
+      targets.forEach(revealOne);
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        revealOne(e.target);
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
+    targets.forEach(t => io.observe(t));
+  })();
+
+  /* ---------- Exhibit A: the Saab, one thumb ---------- */
+  (function saab() {
+    const radio = $('rr-radio');
+    const knob = $('rr-knob');
+    const read = $('rr-radio-read');
+    const exit = $('rr-exit');
+    const verdict = $('rr-verdict');
+    const retry = $('rr-retry');
+
+    let on = false;
+    let running = false;
+    let signAt = 0;          // when the sign appeared (0 = not yet)
+    let t1 = 0, t2 = 0;
+
+    const say = (msg, cls) => {
+      verdict.hidden = false;
+      verdict.className = 'rr-verdict' + (cls ? ' ' + cls : '');
+      verdict.textContent = msg;
+    };
+
+    function reset() {
+      clearTimeout(t1); clearTimeout(t2);
+      on = false; running = false; signAt = 0;
+      knob.setAttribute('aria-checked', 'false');
+      knob.style.setProperty('--rr-on', '0');
+      radio.classList.remove('playing');
+      exit.classList.remove('rr-slide');
+      read.textContent = RR_COPY.a.off;
+      verdict.hidden = true;
+      verdict.textContent = '';
+      retry.hidden = true;
+    }
+
+    function start() {
+      on = true; running = true;
+      knob.setAttribute('aria-checked', 'true');
+      knob.style.setProperty('--rr-on', '1');
+      radio.classList.add('playing');
+      read.textContent = RR_COPY.a.on;
+      verdict.hidden = true;
+      retry.hidden = true;
+
+      t1 = setTimeout(() => {
+        if (!running) return;
+        signAt = Date.now();
+        exit.classList.add('rr-slide');
+        if (!reduce) {
+          // brief cue that something is coming, without a sound engine dependency
+          read.textContent = 'ON — static';
+        }
+        t2 = setTimeout(() => {
+          if (!running) return;
+          running = false;
+          on = false;
+          knob.setAttribute('aria-checked', 'false');
+          knob.style.setProperty('--rr-on', '0');
+          radio.classList.remove('playing');
+          read.textContent = RR_COPY.a.off;
+          say(RR_COPY.a.fail, 'fail');
+          retry.hidden = false;
+          signAt = 0;
+        }, RR_COPY.a.windowMs);
+      }, RR_COPY.a.playMs);
+    }
+
+    function stop() {
+      if (!running) return;
+      const dt = signAt ? Date.now() - signAt : -1;
+      clearTimeout(t1); clearTimeout(t2);
+      running = false; on = false;
+      knob.setAttribute('aria-checked', 'false');
+      knob.style.setProperty('--rr-on', '0');
+      radio.classList.remove('playing');
+      read.textContent = RR_COPY.a.off;
+
+      if (signAt && dt >= 0 && dt <= RR_COPY.a.windowMs) {
+        say(RR_COPY.a.pass, 'pass');
+        retry.hidden = false;
+        retry.textContent = 'Run again';
+      } else if (signAt) {
+        say(RR_COPY.a.fail, 'fail');
+        retry.hidden = false;
+      } else {
+        // switched off before the sign: allowed, just restart
+        verdict.hidden = true;
+        retry.hidden = false;
+        retry.textContent = 'Play';
+      }
+      signAt = 0;
+    }
+
+    knob.addEventListener('click', () => {
+      if (running) stop(); else start();
+    });
+    // role="switch" needs Space/Enter to behave like a click
+    knob.addEventListener('keydown', e => {
+      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); knob.click(); }
+    });
+    retry.addEventListener('click', () => { reset(); start(); });
+
+    reset();
+  })();
+
+  /* ---------- Exhibit B: the dial + cross-fading cards ---------- */
+  (function dial() {
+    const el = $('rr-dial');
+    const cardJ = root.querySelector('.rr-card[data-side="jazz"]');
+    const cardC = root.querySelector('.rr-card[data-side="country"]');
+    let side = 'jazz';
+
+    function apply(v) {
+      const next = v < 50 ? 'jazz' : 'country';
+      el.setAttribute('aria-valuetext', next === 'jazz' ? 'Jazz, near' : 'Country, near');
+      if (next === side) return;
+      side = next;
+      const [show, hide] = next === 'jazz' ? [cardJ, cardC] : [cardC, cardJ];
+      hide.classList.add('out');
+      show.hidden = false;
+      show.classList.remove('out');
+      // let the incoming card fade up, then retire the other
+      requestAnimationFrame(() => show.classList.remove('out'));
+      setTimeout(() => { hide.hidden = true; hide.classList.add('out'); }, reduce ? 0 : 280);
+    }
+
+    el.addEventListener('input', () => apply(Number(el.value)));
+    el.addEventListener('change', () => apply(Number(el.value)));
+    apply(Number(el.value));
+  })();
+
+  /* ---------- Sign-off: signature canvas, Pointer Events, DPR-aware ---------- */
+  (function signoff() {
+    const wrap = $('rr-pad-wrap');
+    const canvas = $('rr-canvas');
+    const clearBtn = $('rr-clear');
+    const stateEl = $('rr-sign-state');
+    const stamp = $('rr-cleared');
+    const after = $('rr-after');
+    const presave = $('rr-presave');
+    const presaveNote = $('rr-presave-note');
+    const ctx = canvas.getContext && canvas.getContext('2d');
+    if (!ctx) return;
+
+    let dpr = 1, drawing = false, lastX = 0, lastY = 0, inked = false, cleared = false;
+    let inkIds = new Set();
+
+    function sizeCanvas() {
+      const r = canvas.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      dpr = Math.min(window.devicePixelRatio || 1, 3);
+      const snapshot = inked ? canvas.toDataURL() : null;
+      canvas.width = Math.round(r.width * dpr);
+      canvas.height = Math.round(r.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 2.1;
+      ctx.strokeStyle = '#1b1f24';
+      if (snapshot) {
+        const img = new Image();
+        img.onload = () => ctx.drawImage(img, 0, 0, r.width, r.height);
+        img.src = snapshot;
+      }
+    }
+
+    function point(e) {
+      const r = canvas.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    }
+
+    function begin(e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      drawing = true;
+      inkIds.add(e.pointerId);
+      const p = point(e);
+      lastX = p.x; lastY = p.y;
+      // a dot, so a single tap still marks the paper
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 1.05, 0, Math.PI * 2);
+      ctx.fillStyle = '#1b1f24';
+      ctx.fill();
+      mark();
+    }
+
+    function move(e) {
+      if (!drawing || !inkIds.has(e.pointerId)) return;
+      const p = point(e);
+      ctx.beginPath();
+      ctx.moveTo(lastX, lastY);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+      lastX = p.x; lastY = p.y;
+      mark();
+    }
+
+    function end(e) {
+      inkIds.delete(e.pointerId);
+      if (inkIds.size === 0) drawing = false;
+    }
+
+    function mark() {
+      if (inked) return;
+      inked = true;
+      wrap.classList.add('rr-inked');
+      clearBtn.disabled = false;
+      stateEl.textContent = RR_COPY.signed;
+      thump();
+    }
+
+    function thump() {
+      if (cleared) return;
+      cleared = true;
+      stamp.classList.add('rr-in');
+      after.hidden = false;
+      if (PRESAVE_URL) {
+        presave.href = PRESAVE_URL;
+        presave.hidden = false;
+        presaveNote.hidden = true;
+      } else {
+        presave.hidden = true;
+        presaveNote.hidden = false;
+        presaveNote.textContent = RR_COPY.presaveSoon;
+      }
+    }
+
+    function clear() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      inked = false;
+      cleared = false;
+      inkIds.clear();
+      drawing = false;
+      wrap.classList.remove('rr-inked');
+      clearBtn.disabled = true;
+      stateEl.textContent = RR_COPY.awaiting;
+      stamp.classList.remove('rr-in');
+      after.hidden = true;
+    }
+
+    canvas.addEventListener('pointerdown', begin);
+    canvas.addEventListener('pointermove', move);
+    canvas.addEventListener('pointerup', end);
+    canvas.addEventListener('pointercancel', end);
+    canvas.addEventListener('pointerleave', end);
+    canvas.addEventListener('pointerrawupdate', move);
+    // stop iOS long-press callout / selection while signing
+    canvas.addEventListener('contextmenu', e => e.preventDefault());
+    // keyboard alternative: Enter or Space on the pad signs for you
+    canvas.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      if (inked) return;
+      ctx.beginPath();
+      ctx.moveTo(canvas.clientWidth * 0.18, canvas.clientHeight * 0.62);
+      ctx.quadraticCurveTo(canvas.clientWidth * 0.42, canvas.clientHeight * 0.2,
+                           canvas.clientWidth * 0.82, canvas.clientHeight * 0.52);
+      ctx.stroke();
+      mark();
+    });
+    canvas.tabIndex = 0;
+
+    clearBtn.addEventListener('click', clear);
+
+    sizeCanvas();
+    let rt = 0;
+    window.addEventListener('resize', () => {
+      clearTimeout(rt);
+      rt = setTimeout(sizeCanvas, 150);
+    });
+    // fonts settle after load and can change the canvas box
+    window.addEventListener('load', () => setTimeout(sizeCanvas, 60));
+  })();
+})();
+</script>
 </body>
 </html>
+
+
+

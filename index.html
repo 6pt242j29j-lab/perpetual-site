@@ -417,100 +417,6 @@ body.reels-mode .radio {
   font: 800 11px "Segoe UI", Tahoma, sans-serif; color: #123;
 }
 
-/* ---------- PROVENANCE: the descent into the file ----------
-   The archive bot walks you through eleven exhibits. The Windows 7 chrome
-   is a frame around them that recedes in three stages (a -> b -> c) until
-   only the album is left. Same dismemberment grammar as the radio. */
-#prov {
-  position: fixed; inset: 0; z-index: 75; display: none; background: #08070a;
-  --accent: #ffa43a; --mute: rgba(240,231,211,.64); --hair: rgba(255,164,58,.26); --solid-ink: #14110d;
-}
-#prov.on { display: block; animation: provIn .65s ease both; }
-@keyframes provIn { from { opacity: 0; transform: scale(1.015); } }
-#prov[data-stage="a"] { --accent: #9c5c12; --mute: rgba(20,17,13,.6); --hair: rgba(20,17,13,.13); --solid-ink: #fdfcf8; }
-
-/* the OS chrome, receding */
-.prov-frame { position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  opacity: var(--frame, 1); transition: opacity 1.15s cubic-bezier(.4,0,.2,1); }
-.prov-frame i { position: absolute; display: block; font-style: normal; }
-.prov-frame .desk { inset: 0; background: radial-gradient(120% 90% at 30% 20%, #6ec6e8 0%, #1d6fa5 38%, #0b2f55 100%); }
-.prov-frame .glass { inset: 2% 3% 7.5%; border-radius: 9px; background: rgba(150,200,235,.4);
-  border: 1px solid rgba(255,255,255,.55);
-  box-shadow: 0 0 0 1px rgba(0,0,0,.45), 0 26px 70px rgba(0,0,0,.55), inset 0 0 20px rgba(255,255,255,.45); }
-.prov-frame .tb { left: 0; right: 0; bottom: 0; height: 34px;
-  background: linear-gradient(rgba(190,225,250,.45), rgba(70,120,170,.62) 55%, rgba(30,70,120,.8));
-  border-top: 1px solid rgba(255,255,255,.5); }
-
-.prov-stage { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column;
-  padding: calc(env(safe-area-inset-top, 0px) + 14px) clamp(14px, 5vw, 54px) calc(env(safe-area-inset-bottom, 0px) + 12px); }
-
-.prov-panel { flex: 1; min-height: 0; display: flex; flex-direction: column; border-radius: 8px;
-  transition: background .75s ease, color .75s ease, box-shadow .75s ease, padding .55s ease; }
-#prov[data-stage="a"] .prov-panel { background: #fdfcf8; color: #14110d; padding: clamp(16px, 3.6vw, 30px);
-  box-shadow: 0 22px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.65); }
-#prov[data-stage="b"] .prov-panel { background: rgba(10,9,8,.92); color: #f0e7d3; padding: clamp(16px, 3.6vw, 30px);
-  box-shadow: 0 22px 60px rgba(0,0,0,.6), inset 0 0 0 1px var(--hair); }
-#prov[data-stage="c"] .prov-panel { background: transparent; color: #f0e7d3; padding: 4px 0; box-shadow: none; }
-
-.prov-rail { flex: none; display: flex; align-items: center; gap: 10px;
-  font: 500 9px/1 var(--mono); letter-spacing: .17em; text-transform: uppercase; color: var(--mute); }
-.prov-name { color: var(--accent); border: 1px solid var(--hair); padding: 5px 7px; border-radius: 3px;
-  letter-spacing: .13em; transition: background .5s ease, color .5s ease, border-color .5s ease; }
-.prov-name.renamed { background: var(--accent); border-color: var(--accent); color: var(--solid-ink); font-weight: 700; }
-.prov-count { margin-left: auto; font-variant-numeric: tabular-nums; }
-
-.prov-bar { flex: none; height: 2px; margin-top: 9px; border-radius: 2px; overflow: hidden; background: var(--hair); }
-.prov-bar i { display: block; height: 100%; width: 0; background: var(--accent);
-  transition: width .12s linear, background .5s ease; }
-
-/* the deck — native scroll, same grammar as the page above */
-.prov-flow { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
-  position: relative;
-  scroll-snap-type: y proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch;
-  padding: 2px 0 4px; }
-.prov-flow::-webkit-scrollbar { display: none; }
-
-.prov-ex { display: flex; flex-direction: column; justify-content: center; gap: 8px;
-  max-width: 640px; scroll-snap-align: center; }
-
-body.prov-open { overflow: hidden; }
-
-.prov-num { font: 800 clamp(34px, 11vw, 76px)/0.86 var(--display); color: var(--accent);
-  letter-spacing: .02em; opacity: .95; }
-.prov-kick { font: 500 9px/1.6 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--mute); }
-.prov-title { font: 800 clamp(22px, 6.2vw, 40px)/1.06 var(--display); letter-spacing: .01em; text-transform: uppercase; }
-.prov-sub { font: 400 clamp(12px, 3.2vw, 15px)/1.4 var(--sans); font-style: italic; color: var(--mute); }
-.prov-obj { font: 500 clamp(10px, 2.7vw, 12px)/1.75 var(--mono); color: var(--mute);
-  padding-left: 11px; border-left: 1px solid var(--hair); margin-top: 4px; }
-.prov-line { font: 400 clamp(15px, 4.2vw, 22px)/1.45 var(--sans); margin-top: 6px; letter-spacing: -.005em; }
-.prov-cursor { display: inline-block; width: .55em; height: 1.05em; background: var(--accent);
-  vertical-align: -.12em; animation: provBlink 1.15s steps(2) infinite; }
-@keyframes provBlink { 50% { opacity: 0; } }
-
-.prov-bot { flex: none; display: flex; align-items: flex-start; gap: 12px; margin: 16px 0 14px; }
-.prov-face { flex: none; font: 700 clamp(11px, 3vw, 14px)/1.5 var(--mono); color: var(--accent);
-  white-space: pre; letter-spacing: .04em; }
-.prov-say { font: 400 clamp(11px, 2.9vw, 13px)/1.55 var(--mono); color: var(--mute);
-  border-left: 1px solid var(--hair); padding-left: 12px; max-width: 470px; }
-
-.prov-foot { flex: none; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.prov-btn { font: 600 9.5px/1 var(--mono); letter-spacing: .15em; text-transform: uppercase;
-  padding: 11px 15px; border-radius: 4px; cursor: pointer; -webkit-appearance: none;
-  border: 1px solid var(--hair); background: transparent; color: var(--accent);
-  transition: background .18s ease, border-color .18s ease, opacity .2s ease; }
-.prov-btn:hover { background: rgba(255,164,58,.14); border-color: var(--accent); }
-.prov-btn.solid { background: var(--accent); border-color: var(--accent); color: var(--solid-ink); font-weight: 700; }
-.prov-btn.solid:hover { filter: brightness(1.12); }
-.prov-btn:disabled { opacity: .3; pointer-events: none; }
-.prov-hint { margin-left: auto; font: 500 9px/1 var(--mono); letter-spacing: .15em;
-  text-transform: uppercase; color: var(--mute); opacity: .7; }
-.prov-choice { display: flex; gap: 8px; }
-.prov-choice[hidden] { display: none; }
-@media (prefers-reduced-motion: reduce) {
-  #prov.on { animation: none; }
-  .prov-cursor { animation: none; }
-  .prov-ex { filter: none !important; }
-}
 
 .w7-task { flex: none; height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 8px; background: linear-gradient(rgba(190,225,250,.55), rgba(70,120,170,.65) 55%, rgba(30,70,120,.8)); border-top: 1px solid rgba(255,255,255,.6); backdrop-filter: blur(8px); }
 .w7-orb { width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0, #8fd4ff 25%, #1f6fbf 62%, #0b3566); border: 1px solid rgba(255,255,255,.7); box-shadow: 0 0 8px rgba(120,200,255,.8); flex: none; }
@@ -598,12 +504,6 @@ body.prov-open { overflow: hidden; }
   .w7-file-icon { width: 30px; height: 34px; }
 
   /* Provenance descent */
-  .prov-stage { padding: calc(env(safe-area-inset-top, 0px) + 10px) 12px calc(env(safe-area-inset-bottom, 0px) + 10px); }
-  .prov-flow { padding: 0; }
-  .prov-bot { margin: 12px 0 10px; gap: 9px; }
-  .prov-hint { display: none; }
-  .prov-btn { padding: 10px 13px; }
-  .prov-frame .glass { inset: 1% 2% 9%; }
 
   .w7-task { height: 34px; gap: 6px; padding: 0 6px; }
   .w7-orb { width: 26px; height: 26px; }
@@ -1439,7 +1339,6 @@ body.prov-open { overflow: hidden; }
         <div class="gf-ctl"><div class="row"><span>⏮</span><button class="pp" id="gf-pp" type="button" aria-label="Play">▶</button><span>⏭</span></div><div class="gf-bar"><i id="gf-bar"></i></div></div>
         <div class="gf-vol">Volume 100% (locked)</div>
       </div>
-      <!-- Inspirations open as the provenance descent (#prov), below -->
     </div>
 
     <!-- Left behind on the desktop once the player closes -->
@@ -1449,11 +1348,7 @@ body.prov-open { overflow: hidden; }
         <div class="w7-cont-hint" aria-hidden="true">SCROLL TO OPEN THE FILE</div>
       </div>
     </div>
-    <div class="w7-file" id="w7-inspire-file" style="left: 24px; top: 86px;">
-      <div class="w7-file-icon">▣</div>
-      <div class="w7-file-doc">INSPIRATIONS</div>
-      <div style="font: 8px/1 'Segoe UI', Tahoma, sans-serif; color: #777; letter-spacing: .05em;">.TXT</div>
-    </div>
+    
   </div>
   <div class="w7-task"><span class="w7-orb"></span><span class="w7-tb">GenericFM — Browser 8</span><span class="w7-tb">case_file.exe</span><span class="w7-clock" id="w7-clock">12:00<br>07-12-2026</span></div>
 </div>
@@ -1464,34 +1359,7 @@ body.prov-open { overflow: hidden; }
   <p>Next — not yet cleared for viewing</p>
 </section>
 
-<!-- PROVENANCE: the file opens and the archive bot walks you down into it -->
 
-<div id="prov" data-stage="a" role="dialog" aria-label="Provenance record">
-  <div class="prov-frame" aria-hidden="true"><i class="desk"></i><i class="glass"></i><i class="tb"></i></div>
-  <div class="prov-stage">
-    <div class="prov-panel">
-      <div class="prov-rail">
-        <span class="prov-name" id="prov-name">PROVENANCE.DAT</span>
-        <span class="prov-count" id="prov-count">00 / 11</span>
-      </div>
-      <div class="prov-bar"><i id="prov-fill"></i></div>
-      <div class="prov-flow" id="prov-flow"></div>
-      <div class="prov-bot">
-        <span class="prov-face" id="prov-face">[ • _ • ]</span>
-        <span class="prov-say" id="prov-say"></span>
-      </div>
-      <div class="prov-foot">
-        <button class="prov-btn" id="prov-back" type="button">← Back</button>
-        <button class="prov-btn solid" id="prov-next" type="button">Next →</button>
-        <span class="prov-hint" id="prov-hint">scroll to flow →</span>
-        <div class="prov-choice" id="prov-choice" hidden>
-          <button class="prov-btn solid" id="prov-again" type="button">Begin again</button>
-          <button class="prov-btn" id="prov-stay" type="button">Stay in between</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
 
 <main class="stage" id="stage">
   <section class="radio" id="radio" aria-label="Time-traveling car stereo">
@@ -1742,7 +1610,7 @@ body.prov-open { overflow: hidden; }
 
       <div class="rr-after" id="rr-after" hidden>
         <div class="rr-actions">
-          <a class="rr-btn" id="rr-continue" href="#prov">Continue</a>
+          <a class="rr-btn" id="rr-continue" href="#stage">Continue</a>
           <a class="rr-btn ghost" id="rr-presave" href="#" hidden>Pre-save</a>
         </div>
         <p class="rr-presave-note" id="rr-presave-note">Pre-save: opening soon</p>
@@ -2074,9 +1942,6 @@ body.prov-open { overflow: hidden; }
     corruptibles.forEach(el => { el.textContent = el.dataset.orig; });
     codeMirror.textContent = codeMirror.dataset.orig;
     applyFileTag();
-    document.getElementById('w7-inspire-file').classList.remove('visible');
-    const _prov = document.getElementById('prov');
-    if (_prov) _prov.classList.remove('on');
     window.scrollTo({ top: 0, behavior: 'auto' });
     lastScrollY = 0;
     currentChIdx = -1;
@@ -2216,303 +2081,6 @@ body.prov-open { overflow: hidden; }
       botResetTimer = setTimeout(resetWholeStew, 2800);
     }
   }
-  // ---------- PROVENANCE: the descent ----------
-  const inspFile = document.getElementById('w7-inspire-file');
-  const provEl = document.getElementById('prov');
-  const contEl = document.getElementById('w7-cont');
-
-  // The file's own record of where it came from. Beat 0 is the header,
-  // 1-10 are exhibits, 11 is the slot that stays open. Edit freely —
-  // this array IS the payload. Swap in your real objects and memories.
-  const PROVENANCE = [
-    { num: '00', stage: 'a', frame: 1, name: 'PROVENANCE.DAT',
-      kick: 'GENERIC ENTERPRISES // PROVENANCE RECORD',
-      title: 'Where this came from',
-      sub: 'subject: bwam  ·  exhibits: 11  ·  author: [none entered]',
-      obj: 'provenance (n.) — the record of a thing\u2019s origin.',
-      line: 'Nothing in this file is evidence. All of it is true.',
-      face: '[ • _ • ]',
-      say: 'You opened the file. Nobody opens the file.' },
-
-    { num: '01', stage: 'a', frame: .96,
-      kick: 'EXHIBIT 01 // ALWAYS THERE',
-      title: 'The back seat',
-      sub: '\u201Calways there\u201D — song ready',
-      obj: 'a car, 2003. dashboard lights. someone else driving.',
-      line: 'Music was there before I had a word for it. He drove, I listened, nobody had to explain the arrangement.',
-      face: '[ • _ • ]',
-      say: 'Start where it started. Keep your hands off the dial.' },
-
-    { num: '02', stage: 'a', frame: .9,
-      kick: 'EXHIBIT 02 // THE NAME',
-      title: 'Four letters on a spine',
-      sub: 'short interlude — interlude',
-      obj: 'bwam, written in biro on a tape case.',
-      line: 'It meant nothing yet. I said it out loud until it did.',
-      face: '[ • _ • ]',
-      say: 'This one is not even a song. It is the sound of deciding.' },
-
-    { num: '03', stage: 'b', frame: .82,
-      kick: 'EXHIBIT 03 // LEARNING TOGETHER',
-      title: 'Two chairs, one amp',
-      sub: 'to write — status: to write',
-      obj: 'wrong notes, repeated until they were right.',
-      line: 'Someone showed me the shape of it. Then we both got worse before we got better. That was the lesson.',
-      face: '[ ⊙ _ ⊙ ]',
-      say: 'Careful. This exhibit is unfinished. It is still happening.' },
-
-    { num: '04', stage: 'b', frame: .62,
-      kick: 'EXHIBIT 04 // ALONE',
-      title: 'Not gaze but face',
-      sub: '\u201Cnot gaze but face\u201D — song ready',
-      obj: 'a room at 2am. one lamp. no audience.',
-      line: 'Not gaze but face. Looking at a thing instead of through it — and letting it look back the same way.',
-      face: '[ ⊙ _ ⊙ ]',
-      say: 'You are on your own now. I will not pretend that is sad.' },
-
-    { num: '05', stage: 'b', frame: .48,
-      kick: 'EXHIBIT 05 // PLAYING TOGETHER',
-      title: 'The glass in which I see',
-      sub: '\u201Cthe glass in which I see\u201D — song ready',
-      obj: 'a window at night with your own reflection in it.',
-      line: 'The glass in which I see. You, or me, or the room. Never resolved. I stopped trying to resolve it.',
-      face: '[ • ᴗ • ]',
-      say: 'Back out. Briefly. Everything is better with someone in the room.' },
-
-    { num: '06', stage: 'b', frame: .34,
-      kick: 'EXHIBIT 06 // DETOURS',
-      title: 'Take the scraps',
-      sub: '\u201Ctake the scraps\u201D — song ready',
-      obj: 'a folder of half-songs, none of them good.',
-      line: 'The wrong exit was the route. I know that now, and I would take it again.',
-      face: '[ • ᴗ • ]',
-      say: 'Wrong turn. Keep it anyway. That is the entire instruction.' },
-
-    { num: '07', stage: 'c', frame: .22,
-      kick: 'EXHIBIT 07 // MAKING THINGS ALONE',
-      title: 'Your the melody',
-      sub: '\u201Cyour the melody\u201D — song ready',
-      obj: 'one microphone. the door shut.',
-      line: 'The grammar is wrong and it stays wrong. It is the only line in this file I refuse to fix.',
-      face: '[ • ᴗ • ]',
-      say: 'Here is where you stopped waiting for permission. I noticed.' },
-
-    { num: '08', stage: 'c', frame: .13,
-      kick: 'EXHIBIT 08 // BE HERE',
-      title: 'Colour off',
-      sub: 'the EP — released',
-      obj: 'a test card. monochrome.',
-      line: 'An advertisement for being present. Everything in this one is black, white, and true.',
-      face: '[ ◕ ◡ ◕ ]',
-      say: 'The only chapter I am not permitted to tint. Not one drop of amber.' },
-
-    { num: '09', stage: 'c', frame: .06,
-      kick: 'EXHIBIT 09 // PASSING IT ON',
-      title: 'Shoes by the door',
-      sub: '\u201Ctakes off his shoes\u201D — song ready',
-      obj: 'a pair of shoes, inside the door. size unknown.',
-      line: 'He takes off his shoes when he comes in. That is the whole song. That is the whole inheritance.',
-      face: '[ ◕ ◡ ◕ ]',
-      say: 'This is the part that is not about you. Try to stay in it.' },
-
-    { num: '10', stage: 'c', frame: 0,
-      kick: 'EXHIBIT 10 // IN BETWEEN',
-      title: 'In liminal',
-      sub: '\u201Cin liminal\u201D — song ready',
-      obj: 'the gap between two songs, enlarged.',
-      line: 'Not the songs. The space after them. That is where I actually live.',
-      face: '[ ; _ ; ]',
-      say: 'Last exhibit. After this I have nothing scheduled.' },
-
-    { num: '11', stage: 'c', frame: 0, pending: true, renamed: true, name: 'INSPIRATIONS.TXT',
-      kick: 'EXHIBIT 11 // STATUS: PENDING',
-      title: 'Still being made',
-      sub: '',
-      obj: 'one slot, left open on purpose. two more in the drawer, unfiled: the overthinking song · \u201Cgetaway from here\u201D, live closer.',
-      line: '',
-      face: '[   · ·   ]',
-      say: 'You keep asking who I am. I am the part of you that files things.' }
-  ];
-
-  const provName = document.getElementById('prov-name');
-  const provCount = document.getElementById('prov-count');
-  const provFill = document.getElementById('prov-fill');
-  const provFlow = document.getElementById('prov-flow');
-  const provFace = document.getElementById('prov-face');
-  const provSay = document.getElementById('prov-say');
-  const provBack = document.getElementById('prov-back');
-  const provNext = document.getElementById('prov-next');
-  const provHint = document.getElementById('prov-hint');
-  const provChoice = document.getElementById('prov-choice');
-  const provAgain = document.getElementById('prov-again');
-  const provStay = document.getElementById('prov-stay');
-  const provFrame = provEl.querySelector('.prov-frame');
-
-  const PROV_LAST = PROVENANCE.length - 1;
-  let provIdx = 0, provRaf = 0, provBuilt = false;
-
-  function provHTML(b) {
-    return '<div class="prov-num">' + b.num + '</div>' +
-      '<div class="prov-kick">' + b.kick + '</div>' +
-      '<div class="prov-title">' + b.title + '</div>' +
-      (b.sub ? '<div class="prov-sub">' + b.sub + '</div>' : '') +
-      (b.obj ? '<div class="prov-obj">' + b.obj + '</div>' : '') +
-      '<div class="prov-line">' + (b.line || '<span class="prov-cursor"></span>') + '</div>';
-  }
-
-  function paintProvChrome() {
-    const b = PROVENANCE[provIdx];
-    const last = provIdx === PROV_LAST;
-    provEl.dataset.stage = b.stage;
-    provFrame.style.opacity = b.frame;
-    provName.textContent = b.name || 'PROVENANCE.DAT';
-    provName.classList.toggle('renamed', !!b.renamed);
-    provCount.textContent = String(provIdx).padStart(2, '0') + ' / ' + PROV_LAST;
-    provFace.textContent = b.face;
-    provSay.textContent = b.say;
-    provBack.disabled = provIdx === 0;
-    provNext.hidden = last;
-    provHint.hidden = last;
-    provChoice.hidden = !last;
-  }
-
-  function buildProvFlow() {
-    if (provBuilt) return;
-    provBuilt = true;
-    PROVENANCE.forEach(function (b, i) {
-      const sec = document.createElement('section');
-      sec.className = 'prov-ex';
-      sec.setAttribute('data-ex', i);
-      sec.innerHTML = provHTML(b);
-      provFlow.appendChild(sec);
-    });
-  }
-
-  function sizeProvFlow() {
-    const h = provFlow.clientHeight;
-    if (!h) return;
-    const each = Math.round(h * 0.86);
-    const pad = Math.max(0, Math.round((h - each) / 2));
-    provFlow.style.paddingTop = pad + 'px';
-    provFlow.style.paddingBottom = pad + 'px';
-    for (let i = 0; i < provFlow.children.length; i++) {
-      provFlow.children[i].style.minHeight = each + 'px';
-    }
-  }
-
-  // As you scroll, each exhibit drifts, dims and blurs by its distance from
-  // the centre line — the inspirations flow through rather than flipping.
-  function onProvScroll() {
-    const nodes = provFlow.children;
-    if (!nodes.length) return;
-    const h = provFlow.clientHeight || 1;
-    const mid = provFlow.scrollTop + h * 0.5;
-    let best = 0, bestD = Infinity;
-
-    for (let i = 0; i < nodes.length; i++) {
-      const n = nodes[i];
-      const d = (n.offsetTop + n.offsetHeight * 0.5) - mid;
-      if (Math.abs(d) < bestD) { bestD = Math.abs(d); best = i; }
-      const k = Math.max(-1, Math.min(1, d / h));
-      const a = Math.abs(k);
-      n.style.opacity = (1 - Math.min(0.8, a * 1.15)).toFixed(3);
-      n.style.transform = 'translate3d(0,' + (-k * 30).toFixed(1) + 'px,0) scale(' + (1 - a * 0.035).toFixed(3) + ')';
-      n.style.filter = a > 0.04 ? 'blur(' + (a * 2.4).toFixed(2) + 'px)' : 'none';
-    }
-
-    const max = Math.max(1, provFlow.scrollHeight - h);
-    provFill.style.width = Math.min(100, (provFlow.scrollTop / max) * 100).toFixed(2) + '%';
-
-    if (best !== provIdx) { provIdx = best; paintProvChrome(); }
-  }
-
-  function queueProvScroll() {
-    if (provRaf) return;
-    provRaf = requestAnimationFrame(function () { provRaf = 0; onProvScroll(); });
-  }
-
-  function provGo(d) {
-    const n = Math.max(0, Math.min(PROV_LAST, provIdx + d));
-    const node = provFlow.children[n];
-    if (!node) return;
-    const h = provFlow.clientHeight;
-    const top = node.offsetTop - (h - node.offsetHeight) / 2;
-    provFlow.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-    tone(540 - n * 16, 0.09, 'triangle', 0.03);
-  }
-
-  function openProv() {
-    document.body.classList.add('prov-open');
-    provEl.classList.add('on');
-    buildProvFlow();
-    provIdx = 0;
-    paintProvChrome();
-    sfx.era();
-    requestAnimationFrame(function () {
-      sizeProvFlow();
-      provFlow.scrollTop = 0;
-      onProvScroll();
-    });
-  }
-
-  function closeProv() {
-    provEl.classList.remove('on');
-    document.body.classList.remove('prov-open');
-  }
-
-  inspFile.addEventListener('click', openProv);
-  provNext.addEventListener('click', function () { provGo(1); });
-  provBack.addEventListener('click', function () { provGo(-1); });
-  provAgain.addEventListener('click', function () {
-    closeProv();
-    inspFile.classList.remove('visible');
-    resetWholeStew();
-  });
-  provStay.addEventListener('click', function () {
-    closeProv();
-    inspFile.classList.add('visible');
-  });
-
-  // the signed declaration's Continue opens the influences archive
-  document.getElementById('rr-continue').addEventListener('click', function (ev) {
-    ev.preventDefault();
-    openProv();
-  });
-
-  provFlow.addEventListener('scroll', queueProvScroll, { passive: true });
-  window.addEventListener('resize', function () {
-    if (!provEl.classList.contains('on')) return;
-    sizeProvFlow();
-    onProvScroll();
-  });
-
-  // the black screen itself takes a scroll
-  function provFromBlack() {
-    if (!contEl.classList.contains('armed')) return;
-    contEl.classList.remove('armed');
-    contEl.classList.add('fade');
-    inspFile.classList.add('visible');
-    openProv();
-  }
-  contEl.addEventListener('wheel', provFromBlack, { passive: true });
-  contEl.addEventListener('touchmove', provFromBlack, { passive: true });
-  contEl.addEventListener('click', provFromBlack);
-
-  window.addEventListener('keydown', function (e) {
-    if (contEl.classList.contains('armed') && (e.key === 'ArrowDown' || e.key === ' ' || e.key === 'Enter')) {
-      provFromBlack();
-      return;
-    }
-    if (!provEl.classList.contains('on')) return;
-    if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown' || e.key === 'Enter') {
-      e.preventDefault(); e.stopImmediatePropagation(); provGo(1);
-    } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
-      e.preventDefault(); e.stopImmediatePropagation(); provGo(-1);
-    } else if (e.key === 'Escape') {
-      e.stopImmediatePropagation(); closeProv();
-    }
-  });
-
   btnStewYes.addEventListener('click', () => {
     const hints = [
       'Hint: look at the very first screen, the file-sharing window. Bottom edge.',
@@ -2599,9 +2167,14 @@ body.prov-open { overflow: hidden; }
         botResetTimer = setTimeout(function () {
           if (auto) {
             w7Cont.classList.add('fade');
-            document.getElementById('w7-inspire-file').classList.add('visible');
-            openProv();
-            botResetTimer = setTimeout(function () { closeProv(); resetWholeStew(); }, 11000);
+            var rrEnd = document.getElementById('required-reading');
+            if (rrEnd) rrEnd.hidden = false;
+            setTimeout(function () {
+              w7.classList.remove('on');
+              w7Cont.classList.remove('on', 'fade', 'armed');
+              if (rrEnd) rrEnd.scrollIntoView({ behavior: 'auto', block: 'start' });
+            }, 900);
+            botResetTimer = setTimeout(function () { resetWholeStew(); }, 11000);
           } else {
             // Play pressed: the Declaration of Influences comes forth as the finale
             w7Cont.classList.add('fade');
@@ -2624,6 +2197,12 @@ body.prov-open { overflow: hidden; }
 
   gfPlay.addEventListener('click', w7Start);
   gfPP.addEventListener('click', w7Start);
+
+  // the signed declaration's Continue opens the file again
+  document.getElementById('rr-continue').addEventListener('click', function (ev) {
+    ev.preventDefault();
+    resetWholeStew();
+  });
 
   // AUTO: read the status bar on camera
   function autoEscape() {
